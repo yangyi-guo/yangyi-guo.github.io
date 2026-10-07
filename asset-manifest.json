@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-02T07:59:36.327Z",
-  "fileCount": 193,
-  "totalBytes": 143328463,
+  "generatedAt": "2026-10-07T11:19:11.165Z",
+  "fileCount": 194,
+  "totalBytes": 143329140,
   "files": [
     {
       "path": "index.html",
@@ -47,6 +47,11 @@
       "path": "sitemap.xml",
       "bytes": 245,
       "sha256": "ab893457d7987e0790108b6e063076b0d5e22a9e859155b51d2ae6f217bd163e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 677,
+      "sha256": "923eb39cf0877d48c154cbf173cb22b31fe8514118807ad16133e819a9b717ec"
     },
     {
       "path": "control-motion.js",
