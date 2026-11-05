@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gabric-cau.github.io/sitemap.xml
+Sitemap: https://yangyi-guo.github.io/sitemap.xml
