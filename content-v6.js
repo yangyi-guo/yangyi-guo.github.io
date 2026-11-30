@@ -35,6 +35,10 @@
     pageTitle: "郭阳溢 Yangyi Guo (Gabric) | 机器人与具身智能",
     metaDescription: "郭阳溢（Yangyi Guo），也写作 Guo Yangyi 或 guoyangyi，也使用 Gabric 这个名字。新加坡国立大学 Smart Industries and Digital Transformation 硕士在读，Robotics and Automation 方向；作品集涵盖机器人运动控制、遥操作、人形机器人部署与 Egocentric 研究。",
     identity: { aliases: "也写作 Guo Yangyi 或 guoyangyi · 线上使用 Gabric 这个名字" },
+    pages: {
+      title: "个人介绍与项目", about: "关于郭阳溢 · Yangyi Guo",
+      humanoid: "人形机器人部署", teleoperation: "机械臂遥操作与运动控制", egocentric: "第一视角多模态数据采集",
+    },
     footerTop: "回到顶部 ↑",
     header: { status: "CURRENTLY · NUS ROBOTICS" },
     nav: { work: "项目", path: "路径", tech: "技术", contact: "联系", resume: "求职摘要", menu: "菜单" },
@@ -340,6 +344,10 @@
     pageTitle: "Yangyi Guo 郭阳溢 (Gabric) | Robotics & Embodied AI",
     metaDescription: "Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. NUS master's student in Smart Industries and Digital Transformation, Robotics and Automation track. Portfolio in robot motion control, teleoperation, humanoid deployment and egocentric research.",
     identity: { aliases: "Also written as Guo Yangyi or guoyangyi · known online as Gabric" },
+    pages: {
+      title: "Profile and projects", about: "About Yangyi Guo · 郭阳溢",
+      humanoid: "Humanoid robot deployment", teleoperation: "Robot teleoperation and motion control", egocentric: "Egocentric multimodal data capture",
+    },
     footerTop: "Back to top ↑",
     header: { status: "CURRENTLY · NUS ROBOTICS" },
     nav: { work: "Projects", path: "Path", tech: "Tech", contact: "Contact", resume: "Resume", menu: "Menu" },

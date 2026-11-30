@@ -10,7 +10,7 @@
       title: "郭阳溢 Yangyi Guo (Gabric) | 机器人简历",
       description: "郭阳溢（Yangyi Guo），也写作 Guo Yangyi 或 guoyangyi，也使用 Gabric 这个名字。研究与工程经历涵盖机械臂运动控制、遥操作、人形机器人部署与 Egocentric 研究。",
       skip: "跳到正文", back: "返回作品集", language: "语言", print: "打印",
-      eyebrow: "研究与工程经历", name: "郭阳溢", location: "新加坡", portfolio: "项目作品集",
+      eyebrow: "研究与工程经历", name: "郭阳溢", location: "新加坡", portfolio: "项目作品集", about: "关于郭阳溢 · Yangyi Guo",
       focus: "机器人运动控制、遥操作与人形机器人部署",
       summary: "新加坡国立大学硕士在读，具备机械工程与数据科学背景。搭建遥操作系统、训练人形机器人策略，关注真机实验、故障诊断与系统改进。",
       availability: "全职实习：2026.12–2027.01、2027.05–08；Capstone：2027.08–2028.01。",

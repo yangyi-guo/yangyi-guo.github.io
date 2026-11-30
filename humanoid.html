@@ -50,13 +50,13 @@
         </div>
         <figure class="hero-media">
           <img src="assets/media/egohumanoid-g1-fourier-poster.jpg" alt="G1 and Fourier-hand humanoid replay">
-          <figcaption><span>EgoHumanoid · MimicLite</span><b>Human motion → robot replay</b></figcaption>
+          <figcaption><span>EgoHumanoid</span><b>Unitree G1 replay with a Fourier five-finger hand</b></figcaption>
         </figure>
       </section>
       <section class="content-section" aria-labelledby="scope-title">
         <header>
           <h2 id="scope-title">Scope</h2>
-          <p>The work combines data alignment, robot-body adaptation and deployment checks. The identity attached to this page is Yangyi Guo, also known as 郭阳溢, Guo Yangyi, guoyangyi and Gabric.</p>
+          <p>For EgoHumanoid, I brought 60 Hz RGB video and 100 Hz SMPL body poses onto a shared 50 Hz timeline for replay. For MimicLite, I reproduced the G1 deployment and adapted joint ordering and control interfaces for the A3U.</p>
         </header>
         <dl class="facts">
           <div><dt>Robots</dt><dd>Unitree G1 · A3U</dd></div>
@@ -84,7 +84,7 @@
           </article>
           <article>
             <h3>Hardware validation</h3>
-            <p>Used reference motions and PICO teleoperation recordings to check the complete chain on real hardware. Clock alignment removed the response delay seen in earlier tests.</p>
+            <p>I tested reference motions on the G1 and PICO teleoperation on the A3U. After aligning the clocks, I could no longer see the earlier response delay in follow-up tests. Complex motions still needed refinement.</p>
           </article>
         </div>
       </section>
