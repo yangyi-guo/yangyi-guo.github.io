@@ -1939,3 +1939,13 @@ html[data-language="zh"] .home-view .projects-heading > p:last-child { max-width
   text-decoration-thickness: 2px;
   text-decoration-color: currentColor;
 }
+.hero-aliases { margin: 8px 0 0; color: var(--ink-2); font-size: 12px; letter-spacing: .01em; }
+.crawlable-pages { display: grid; grid-template-columns: minmax(180px, .36fr) minmax(0, 1fr); gap: 34px; align-items: start; padding: 30px 0 42px; border-top: 1px solid rgba(230, 244, 233, .16); }
+.crawlable-pages h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); line-height: 1; }
+.crawlable-pages nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.crawlable-pages nav a { color: inherit; text-decoration-color: rgba(230, 244, 233, .32); text-underline-offset: 4px; }
+.crawlable-pages nav a:hover { text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .crawlable-pages { grid-template-columns: 1fr; gap: 20px; }
+  .crawlable-pages nav { grid-template-columns: 1fr; }
+}

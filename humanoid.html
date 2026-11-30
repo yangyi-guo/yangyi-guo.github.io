@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yangyi Guo (郭阳溢, Gabric) on humanoid robot deployment, EgoHumanoid synchronization, MimicLite on Unitree G1 and A3U adaptation.">
+  <title>Yangyi Guo 郭阳溢 | Humanoid Robot Deployment</title>
+  <link rel="canonical" href="https://yangyi-guo.github.io/humanoid.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yangyi-guo.github.io/humanoid.html">
+  <meta property="og:title" content="Yangyi Guo 郭阳溢 | Humanoid Robot Deployment">
+  <meta property="og:description" content="Yangyi Guo (郭阳溢, Gabric) on humanoid robot deployment, EgoHumanoid synchronization, MimicLite on Unitree G1 and A3U adaptation.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://yangyi-guo.github.io/humanoid.html#page",
+      "url": "https://yangyi-guo.github.io/humanoid.html",
+      "name": "Yangyi Guo 郭阳溢 | Humanoid Robot Deployment",
+      "inLanguage": "en",
+      "about": { "@id": "https://yangyi-guo.github.io/#person" },
+      "author": { "@id": "https://yangyi-guo.github.io/#person" }
+    }
+  </script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="seo-pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Yangyi Guo · 郭阳溢<small>Gabric · NUS</small></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="index.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div>
+          <p class="kicker">Selected work / 2026</p>
+          <h1>Humanoid robot deployment<span>Yangyi Guo · 郭阳溢 · Gabric</span></h1>
+          <p class="lede">I worked on the path from synchronized human motion to humanoid robot replay, reproducing MimicLite on G1 and adapting the model, motion data and interfaces for A3U hardware tests.</p>
+          <div class="hero-links">
+            <a href="about.html">About Yangyi Guo ↗</a>
+            <a href="resume.html#experience-humanoid">Resume entry ↗</a>
+            <a href="index.html#project/humanoid">Interactive project ↗</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/media/egohumanoid-g1-fourier-poster.jpg" alt="G1 and Fourier-hand humanoid replay">
+          <figcaption><span>EgoHumanoid · MimicLite</span><b>Human motion → robot replay</b></figcaption>
+        </figure>
+      </section>
+      <section class="content-section" aria-labelledby="scope-title">
+        <header>
+          <h2 id="scope-title">Scope</h2>
+          <p>The work combines data alignment, robot-body adaptation and deployment checks. The identity attached to this page is Yangyi Guo, also known as 郭阳溢, Guo Yangyi, guoyangyi and Gabric.</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Robots</dt><dd>Unitree G1 · A3U</dd></div>
+          <div><dt>Data</dt><dd>PICO · SMPL · RGB · HDF5 / SVO2</dd></div>
+          <div><dt>Deployment</dt><dd>sim2sim · Orin inference · real hardware</dd></div>
+        </dl>
+      </section>
+      <section class="content-section" aria-labelledby="details-title">
+        <header>
+          <h2 id="details-title">What I built and checked</h2>
+          <p>Each stage was checked against the interfaces and signals needed for the next stage.</p>
+        </header>
+        <div class="content-grid">
+          <article>
+            <h3>Synchronization and replay</h3>
+            <p>Aligned RGB and SMPL through resampling, interpolation and dropped-frame handling, then connected HDF5 / SVO2 records to G1 replay.</p>
+          </article>
+          <article>
+            <h3>MimicLite deployment</h3>
+            <p>Reproduced the open-source G1 deployment path with computer-side sim2sim, onboard Orin inference, and inline plus ZMQ bridge communication.</p>
+          </article>
+          <article>
+            <h3>A3U adaptation</h3>
+            <p>Adapted joint order, control interfaces and motion data for a different body, then investigated collision models, response plots and policy behavior.</p>
+          </article>
+          <article>
+            <h3>Hardware validation</h3>
+            <p>Used reference motions and PICO teleoperation recordings to check the complete chain on real hardware. Clock alignment removed the response delay seen in earlier tests.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>Yangyi Guo · Humanoid robotics</span>
+      <a href="index.html">Back to portfolio ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -27,6 +27,7 @@ button { font: inherit; cursor: pointer; }
 .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 600; }
 h1 { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 600; }
 .focus { margin: 12px 0 0; font-weight: 600; font-size: 16px; }
+.aliases { margin: 6px 0 0; color: var(--green); font: 12px/1.45 "IBM Plex Mono", ui-monospace, monospace; }
 .summary { margin: 12px 0 0; color: var(--muted); max-width: 66ch; }
 .availability { margin: 12px 0 0; color: var(--green); font-size: 13px; font-weight: 600; }
 address { align-self: start; padding-top: 29px; display: grid; gap: 6px; font-style: normal; font-size: 13px; }

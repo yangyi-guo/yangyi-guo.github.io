@@ -5,10 +5,10 @@
     [...document.querySelectorAll("[data-text]")].map(element => [element.dataset.text, element.textContent])
   );
   const copy = {
-    en: { ...english, language: "Language", title: "Yangyi Guo | Resume", description: "Yangyi Guo's research and engineering experience in robot motion control, teleoperation, humanoid deployment and egocentric research." },
+    en: { ...english, language: "Language", title: "Yangyi Guo 郭阳溢 (Gabric) | Robotics Resume", description: "Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. Robotics resume covering robot motion control, teleoperation, humanoid deployment and egocentric research." },
     zh: {
-      title: "郭阳溢 | 求职摘要",
-      description: "郭阳溢的研究与工程经历：机械臂运动控制、遥操作、人形机器人部署与 Egocentric 研究。",
+      title: "郭阳溢 Yangyi Guo (Gabric) | 机器人简历",
+      description: "郭阳溢（Yangyi Guo），也写作 Guo Yangyi 或 guoyangyi，也使用 Gabric 这个名字。研究与工程经历涵盖机械臂运动控制、遥操作、人形机器人部署与 Egocentric 研究。",
       skip: "跳到正文", back: "返回作品集", language: "语言", print: "打印",
       eyebrow: "研究与工程经历", name: "郭阳溢", location: "新加坡", portfolio: "项目作品集",
       focus: "机器人运动控制、遥操作与人形机器人部署",

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yangyi Guo (郭阳溢, Gabric) on robot teleoperation, spline motion, FR3 ServoJ control, force feedback and FAIRINO compliance experiments.">
+  <title>Yangyi Guo | Robot Teleoperation and Motion Control</title>
+  <link rel="canonical" href="https://yangyi-guo.github.io/teleoperation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yangyi-guo.github.io/teleoperation.html">
+  <meta property="og:title" content="Yangyi Guo | Robot Teleoperation and Motion Control">
+  <meta property="og:description" content="Yangyi Guo (郭阳溢, Gabric) on robot teleoperation, spline motion, FR3 ServoJ control, force feedback and FAIRINO compliance experiments.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://yangyi-guo.github.io/teleoperation.html#page",
+      "url": "https://yangyi-guo.github.io/teleoperation.html",
+      "name": "Yangyi Guo | Robot Teleoperation and Motion Control",
+      "inLanguage": "en",
+      "about": { "@id": "https://yangyi-guo.github.io/#person" },
+      "author": { "@id": "https://yangyi-guo.github.io/#person" }
+    }
+  </script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="seo-pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Yangyi Guo · 郭阳溢<small>Gabric · NUS</small></a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="index.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div>
+          <p class="kicker">Selected work / 2025—2026</p>
+          <h1>Robot teleoperation and motion control<span>Yangyi Guo · 郭阳溢 · Gabric</span></h1>
+          <p class="lede">I build control paths that can be inspected on real hardware, from spline interpolation and ServoCart streaming to FR3 leader-follower teleoperation and force interaction.</p>
+          <div class="hero-links">
+            <a href="about.html">About Yangyi Guo ↗</a>
+            <a href="resume.html#experience-robot-arms">Resume entry ↗</a>
+            <a href="index.html#project/manipulation">Interactive project ↗</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/media/arm-teleop-grasp-poster.jpg" alt="FR3 robot-arm teleoperation on real hardware">
+          <figcaption><span>Servo · teleop · force</span><b>Reference → command → actual</b></figcaption>
+        </figure>
+      </section>
+      <section class="content-section" aria-labelledby="profile-title">
+        <header>
+          <h2 id="profile-title">Technical profile</h2>
+          <p>This page connects the name Yangyi Guo with 郭阳溢, Guo Yangyi, guoyangyi and Gabric through a specific body of robotics work.</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Control API</dt><dd>ServoCart / ServoJ</dd></div>
+          <div><dt>FR3 loop</dt><dd>125 Hz</dd></div>
+          <div><dt>Environment</dt><dd>Real hardware</dd></div>
+        </dl>
+      </section>
+      <section class="content-section" aria-labelledby="details-title">
+        <header>
+          <h2 id="details-title">Control work</h2>
+          <p>The implementation keeps input, interpolation, command streaming and measured response visible enough to debug.</p>
+        </header>
+        <div class="content-grid">
+          <article>
+            <h3>Spline motion SDK</h3>
+            <p>Built quintic position interpolation, Rodrigues orientation interpolation, corner blending and ServoCart streaming. IK pre-checks and queue throttling handle path transitions and late targets.</p>
+          </article>
+          <article>
+            <h3>FR3 leader-follower teleoperation</h3>
+            <p>Sampling runs alongside a 125 Hz control loop. New targets replace the pending pose, while filtering and interpolation continue from the current motion state.</p>
+          </article>
+          <article>
+            <h3>Tracking evidence</h3>
+            <p>Compared raw input, filtered signals, updated targets, continuous commands and measured joint positions to investigate smoothness, response lag and tracking error.</p>
+          </article>
+          <article>
+            <h3>Force and compliance</h3>
+            <p>Worked on gravity compensation, contact-torque feedback and a FAIRINO impedance/admittance runner with parameter checks, shutdown handling and hardware validation.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>Yangyi Guo · Robot control</span>
+      <a href="index.html">Back to portfolio ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
