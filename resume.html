@@ -4,13 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153d32">
-  <meta name="description" content="Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. Robotics resume covering robot motion control, teleoperation, humanoid deployment and egocentric research.">
+  <meta name="description" content="Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. Robotics resume covering robot motion control, teleoperation, humanoid deployment and egocentric data capture.">
   <title>Yangyi Guo 郭阳溢 (Gabric) | Robotics Resume</title>
   <link rel="canonical" href="https://yangyi-guo.github.io/resume.html">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://yangyi-guo.github.io/resume.html">
   <meta property="og:title" content="Yangyi Guo 郭阳溢 (Gabric) | Robotics Resume">
-  <meta property="og:description" content="Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. Robotics resume covering robot motion control, teleoperation, humanoid deployment and egocentric research.">
+  <meta property="og:description" content="Yangyi Guo (郭阳溢), also written as Guo Yangyi or guoyangyi and also known as Gabric. Robotics resume covering robot motion control, teleoperation, humanoid deployment and egocentric data capture.">
+  <meta property="og:image" content="https://yangyi-guo.github.io/assets/media/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yangyi Guo · 郭阳溢 — robotics, humanoids, teleoperation and human-motion data, beside a MuJoCo render of the OmniEgo wearable capture rig">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yangyi-guo.github.io/assets/media/og-card.jpg">
+  <meta name="twitter:image:alt" content="Yangyi Guo · 郭阳溢 — robotics, humanoids, teleoperation and human-motion data, beside a MuJoCo render of the OmniEgo wearable capture rig">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,11 +66,11 @@
         <h1 id="name" data-text="name">Yangyi Guo · 郭阳溢</h1>
         <p class="aliases">Guo Yangyi · guoyangyi · Gabric</p>
         <p class="focus" data-text="focus">Robot motion control, teleoperation and humanoid deployment</p>
-        <p class="summary" data-text="summary">NUS master's student with a background in mechanical engineering and data science. Built teleoperation systems and trained humanoid policies, with a focus on real-robot experiments, fault diagnosis and system improvement.</p>
-        <p class="availability" data-text="availability">Full-time internships: Dec 2026–Jan 2027; May–Aug 2027. Capstone: Aug 2027–Jan 2028.</p>
+        <p class="summary" data-text="summary">NUS master's student with a background in mechanical engineering and data science. Built teleoperation systems and trained humanoid policies, with a focus on real-robot experiments, troubleshooting and system improvement.</p>
+        <p class="availability" data-text="availability">Open to full-time internships: May–Aug 2027. Capstone: Aug 2027–Jan 2028.</p>
       </div>
       <address>
-        <span data-text="location">Singapore</span>
+        <span data-text="location">Ningbo · Singapore</span>
         <a href="mailto:yangyi.guo@u.nus.edu">yangyi.guo@u.nus.edu</a>
         <a href="https://www.linkedin.com/in/yangyi-guo-a24740427/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="index.html?lang=en" data-portfolio-link data-text="portfolio">Project portfolio</a>
@@ -82,23 +90,27 @@
     <section class="resume-section" aria-labelledby="experience-title">
       <h2 id="experience-title" data-text="experience">Research &amp; engineering</h2>
       <div class="entries">
+        <article id="experience-eit">
+          <div class="entry-heading"><h3><a href="https://wentao.live/" target="_blank" rel="noopener noreferrer" data-text="eitTitle">Eastern Institute of Technology, Ningbo · Research Intern (Prof. Wentao Zhu)</a></h3><span data-text="eitDate">2026.11–present</span></div>
+          <p data-text="eitCopy">Research internship in Prof. Wentao Zhu's group. Paper in preparation; details will be added once it is public.</p>
+        </article>
         <article id="experience-ego">
-          <div class="entry-heading"><h3><a href="index.html?lang=en#project/egocentric" data-project="egocentric" data-text="egoTitle">NUS LV Robotics Lab · Robotics Research</a></h3><span data-text="current">Aug 2026–Present</span></div>
-          <p data-text="egoCopy">Lead system integration for egocentric robot-learning research. Responsibilities cover experiment support, capture-fault diagnosis and data-quality checks. The project is at an early stage.</p>
+          <div class="entry-heading"><h3><a href="index.html?lang=en#project/egocentric" data-project="egocentric" data-text="egoTitle">NUS LV Robotics Lab · OmniEgo System Integration</a></h3><span data-text="egoDate">Aug–Nov 2026</span></div>
+          <p data-text="egoCopy">Led system integration for OmniEgo, a wearable first-person multimodal capture rig (head and wrist RGB-D, Vive Trackers, Quest 3S, data gloves, sEMG, a 16-mic array, pressure and deformation sensing). Brought devices up and worked on the V1.2 architecture: a unified host time base with sync-event checks, fault-tolerant segmented recording and split battery power for sessions of 4 h or more.</p>
         </article>
         <article id="experience-humanoid">
           <div class="entry-heading"><h3><a href="index.html?lang=en#project/humanoid" data-project="humanoid" data-text="humanoidTitle">Tsinghua AIR &amp; RoboParty Lab · Algorithm Engineer</a></h3><span data-text="humanoidDate">May–Sep 2026</span></div>
           <ul class="achievements">
             <li data-text="humanoidCopy">Mapped VR/SMPL demonstrations to G1 representations; fine-tuned NVIDIA GR00T and contributed to SONIC integration for team navigation and pre-grasp demonstrations. Collected about 300 raw episodes and synchronized data to a 50 Hz training timeline.</li>
-            <li data-text="humanoidValidation">Adapted MimicLite to 31-DoF A3Ultra and trained PPO tracking policies. Verified sim-to-sim and Orin inference; helped reduce jitter in guarded hardware tests. Traced response latency to clock misalignment and corrected timing; follow-up tests no longer showed the delay.</li>
+            <li data-text="humanoidValidation">Adapted MimicLite to 31-DoF A3U (A3Ultra) and trained PPO tracking policies. Verified sim2sim and Orin inference; helped reduce jitter in guarded hardware tests. Traced response latency to clock misalignment and corrected timing; follow-up tests showed normal timing.</li>
           </ul>
         </article>
         <article id="experience-robot-arms">
-          <div class="entry-heading"><h3><a href="index.html?lang=en#project/manipulation" data-project="manipulation" data-text="armsTitle">CASBOT · Robotics Algorithm Intern</a></h3><span data-text="armsContext">Dec 2025–May 2026</span></div>
+          <div class="entry-heading"><h3><a href="index.html?lang=en#project/manipulation" data-project="manipulation" data-text="armsTitle">CASBOT (Zhongke Huiling) · Robotics Algorithm Intern</a></h3><span data-text="armsContext">Dec 2025–May 2026</span></div>
           <ul class="achievements">
-            <li data-text="armsCopy">Built 125 Hz FR3 leader–follower teleoperation. Combined filtering, online quintic interpolation and look-ahead compensation to reduce joint-tracking RMSE from 5.95° to 1.30° in controlled comparisons; developed replay and tuning tools.</li>
-            <li data-text="sdkCopy">Independently built a reusable teach-and-replay SDK with spline planning and about 4 ms ServoCart command streaming. Used logs to address IK jumps, orientation discontinuities and queue congestion.</li>
-            <li data-text="forceCopy">Implemented gravity-compensated contact-torque feedback on a 2-DoF leader–follower setup so the operator could feel contact resistance.</li>
+            <li data-text="armsCopy">Built 125 Hz FAIRINO FR3 leader–follower teleoperation. Combined filtering, online quintic interpolation and look-ahead compensation to reduce joint-tracking RMSE from 5.95° to 1.30° in controlled comparisons; developed replay and tuning tools.</li>
+            <li data-text="sdkCopy">Independently built a reusable spline-motion SDK (teach-and-replay) with spline planning and ServoCart command streaming at about 4 ms intervals, used on a PUMA footwear line in Putian. Used execution logs to diagnose and address IK jumps, orientation discontinuities and queue congestion.</li>
+            <li data-text="forceCopy">Assisted a colleague with gravity-compensation and contact-torque feedback experiments on a 2-DoF leader–follower setup, tuning how contact resistance felt to the operator on hardware.</li>
           </ul>
         </article>
       </div>
@@ -107,17 +119,21 @@
     <section class="resume-section" aria-labelledby="projects-title">
       <h2 id="projects-title" data-text="projects">Selected projects</h2>
       <div class="entries">
+        <article id="experience-rp0">
+          <div class="entry-heading"><h3><a href="index.html?lang=en#project/rp0" data-project="rp0" data-text="rp0Title">DDC 2026 · RoboParty creator camp · RPO humanoid</a></h3><span data-text="rp0Context">Dec 2026</span></div>
+          <p data-text="rp0Copy">I trained and deployed its motion-tracking policy (Nailong belly-laugh).</p>
+        </article>
         <article id="experience-vision">
           <div class="entry-heading"><h3 data-text="visionTitle">China Tower · UAV elephant detection</h3><span data-text="visionContext">May–Dec 2025</span></div>
-          <p data-text="visionCopy">Reduced false positives by 85% through hard-sample iteration, augmentation and YOLOv11/SimAM adjustments. Completed edge deployment and pilot validation.</p>
+          <p data-text="visionCopy">Reduced false positives by 85% through iterative hard-example mining, augmentation and YOLOv11/SimAM adjustments. Completed edge deployment and pilot validation.</p>
         </article>
         <article id="experience-undergraduate">
-          <div class="entry-heading"><h3 data-text="undergraduateTitle">Autonomous handling robot</h3><span data-text="undergraduateContext">Outstanding Graduation Project · 2024</span></div>
+          <div class="entry-heading"><h3 data-text="undergraduateTitle">Autonomous logistics robot</h3><span data-text="undergraduateContext">Outstanding Graduation Project · 2024</span></div>
           <p data-text="undergraduateCopy">Integrated STM32, Raspberry Pi and OpenCV for QR/color recognition, localization, pickup, placement and autonomous return.</p>
         </article>
         <article id="experience-compliance">
-          <div class="entry-heading"><h3><a href="index.html?lang=en#project/manipulation" data-project="manipulation" data-text="complianceTitle">FAIRINO impedance &amp; admittance experiments</a></h3><span data-text="complianceStatus">Hardware validation completed</span></div>
-          <p data-text="complianceCopy">Built a configurable experiment runner with parameter checks and shutdown handling. Verified command sequences with mock-SDK tests and completed hardware validation.</p>
+          <div class="entry-heading"><h3><a href="index.html?lang=en#project/manipulation" data-project="manipulation" data-text="complianceTitle">FAIRINO impedance &amp; admittance experiments</a></h3><span data-text="complianceStatus">Run on hardware</span></div>
+          <p data-text="complianceCopy">Built a configurable experiment runner with parameter checks and shutdown handling, then ran impedance and admittance experiments on the real FAIRINO arm.</p>
         </article>
         <p class="award" data-text="award">1st Prize · Robotics &amp; Algorithm Competition (2025)</p>
       </div>
@@ -127,7 +143,7 @@
       <h2 id="skills-title" data-text="skills">Skills &amp; tools</h2>
       <dl class="skills">
         <div><dt data-text="controlSkillTitle">Control &amp; learning</dt><dd data-text="controlSkillCopy">Trajectory/servo control, teleoperation, gravity compensation, PPO motion tracking, human-motion retargeting and robot test automation.</dd></div>
-        <div><dt data-text="dataSkillTitle">Tools &amp; systems</dt><dd>Python, PyTorch, ROS 2, MuJoCo, IsaacLab, Pinocchio, OpenCV, ONNX, Linux/Git.</dd></div>
+        <div><dt data-text="dataSkillTitle">Tools &amp; systems</dt><dd>Python, PyTorch, ROS 2, MuJoCo, Isaac Lab, Pinocchio, OpenCV, ONNX, Linux/Git.</dd></div>
       </dl>
     </section>
   </main>

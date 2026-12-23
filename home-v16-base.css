@@ -1,0 +1,305 @@
+/* Homepage v16 · shared foundation
+   Tokens, type roles, provenance chips, media frames, buttons and the NOW pulse.
+   Section styles live in home-v16-path.css (Path) and home-v16-sections.css
+   (hero additions, Projects, News, Contact). Loaded after styles-v6.css and
+   homepage-v11.css. Two radii only: --r for media and frames, --pill for buttons. */
+
+:root {
+  --ink: #141616;
+  --forest: #1c1f1f;
+  --forest-deep: #0f1111;
+  --deep: #121414;          /* Path stage */
+  --deep-2: #181b1b;        /* figure frames, tiles */
+  --band-forest: #0f1111;   /* Projects band */
+  --band-black: #0a0b0b;    /* Contact band */
+  --mat: #141616;           /* mat behind portrait media */
+  --dim: rgba(255,255,255,.66);
+  --line-l: rgba(255,255,255,.16);
+  --r: 4px;
+  --pill: 999px;
+  --gut: var(--page-gutter);              /* same edges as the header and the hero */
+  --col-l: clamp(280px, 23.6vw, 340px);   /* Path contents, section heads, News dates */
+  --col-gap: clamp(28px, 3.4vw, 52px);
+  --dock-top: 56px;                       /* compact header (48) + 8; home-v16-dock.js uses the same number */
+  --sec-pad-top: clamp(64px, 9vh, 104px);
+  --sec-pad-bottom: clamp(56px, 8vh, 96px);
+  --fs-micro: 10.5px;
+  --fs-xs: 12px;
+  --fs-s: 13.5px;
+  --fs-body: 15px;
+  --fs-lead: 18px;
+  --fs-h4: 20px;
+  --fs-hook: 24px;
+  --fs-h3: 32px;
+  --fs-proj: 48px;
+  --fs-sec: 56px;
+  --fs-display: 88px;
+  --btn-s: 36px;
+  --btn-m: 44px;
+  --btn-l: 52px;
+}
+
+html { overflow-x: clip; }
+
+/* ---------- Header: the section in view ---------- */
+body:not(.project-open) .site-header .header-actions a.is-current {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 7px;
+}
+body:not(.project-open) .brand-name small { font-size: 10.5px; }
+.home-view .hero-relay-node { background: rgba(10,11,11,.82); }
+.home-view .media-expand { background: rgba(10,11,11,.85); }
+
+/* Dark project/contact bands need a dark translucent header once they reach the fixed bar. */
+html.band-dark body:not(.project-open) .site-header,
+html.band-dark body:not(.project-open) .site-header.is-scrolled {
+  color: var(--white);
+  background: rgba(18,20,20,.88);
+  border-bottom-color: rgba(255,255,255,.14);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+html.band-dark body:not(.project-open) .brand-mark { color: var(--ink); background: var(--lime); }
+html.band-dark body:not(.project-open) .brand-name small,
+html.band-dark body:not(.project-open) .header-status { color: rgba(255,255,255,.72); }
+html.band-dark body:not(.project-open) .header-actions,
+html.band-dark body:not(.project-open) .language-toggle { color: var(--white); }
+
+/* News remains in the header through the desktop widths where the complete nav fits. */
+@media (min-width: 981px) and (max-width: 1220px) {
+  body:not(.project-open) .header-actions > a[data-nav-section="news"] { display: inline-flex; }
+}
+.home-view section[id] { scroll-margin-top: calc(var(--header) - 6px); }
+
+/* ---------- Layout ---------- */
+.h16-shell { width: var(--shell); margin-inline: auto; }
+.sec-head {
+  display: grid;
+  grid-template-columns: var(--col-l) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  row-gap: 14px;
+  align-items: end;
+}
+.sec-head > .kicker { grid-column: 1 / -1; }
+@media (max-width: 999px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Type roles ---------- */
+.kicker {
+  margin: 0;
+  color: var(--coral-text);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.kicker b { font-weight: 600; }
+.on-dark .kicker, .kicker.on-dark { color: var(--coral); }
+
+.h-sec { margin: 0; font: 700 clamp(40px, 3.9vw, 56px)/1.05 var(--sans); letter-spacing: 0; }
+html[data-language="en"] .h-sec { font: 600 clamp(40px, 3.9vw, 56px)/1.05 var(--latin); letter-spacing: -.02em; }
+
+.h-proj { margin: 0; font: 600 clamp(32px, 3.3vw, 48px)/1.1 var(--latin); letter-spacing: -.02em; }
+.h-proj em { font-style: normal; font-weight: 400; color: var(--lime); }
+
+.t-dark { color: rgba(255,255,255,.84); font-size: 14.5px; line-height: 1.85; }
+html[data-language="en"] .t-dark { font-size: 14px; line-height: 1.7; }
+.t-paper { color: var(--ink); font-size: 15.5px; line-height: 1.75; }
+html[data-language="en"] .t-paper { font-size: 15px; line-height: 1.65; }
+.t-label { font: 500 10.5px/1.35 var(--mono); letter-spacing: .06em; }
+
+/* ---------- Provenance chips ---------- */
+/* REAL filmed on hardware · SIM simulation · DATA his recordings or planner output · 示意 not measured */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 2px;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.chip--real { color: var(--ink); background: var(--lime); }
+.chip--sim { color: var(--ink); background: var(--blue); }
+.chip--data { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
+.chip--sch { color: rgba(255,255,255,.78); border: 1px dashed rgba(255,255,255,.45); }
+.chip--try { color: var(--ink); background: var(--lime); }
+.chip--try::before { content: ""; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--coral-text); }
+.chip--now { gap: 6px; color: var(--coral); box-shadow: inset 0 0 0 1px var(--coral); }
+.on-paper .chip--data { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20,22,22,.55); }
+.on-paper .chip--sch { color: var(--ink-2); border-color: rgba(20,22,22,.45); }
+
+/* Chip + one-line label, top-left over media. */
+.pv {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 24px);
+  background: rgba(18,20,20,.88);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.pv .chip { border-radius: 2px 0 0 2px; }
+.pv-l {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 9px;
+  color: var(--white);
+  font: 500 11px/20px var(--sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Media frames ---------- */
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--mat);
+  isolation: isolate;
+}
+.frame > img,
+.frame > video,
+.frame > .frame-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame--16x10 { aspect-ratio: 16 / 10; }
+/* Portrait media in a landscape frame: the clip is contained and centred; behind
+   it the poster is blurred and darkened (same technique as the hero ambient layer). */
+.frame--mat { background: var(--mat); }
+.frame--mat > video,
+.frame--mat > .frame-media { object-fit: contain; }
+.frame > .frame-bg {
+  z-index: 0;
+  object-fit: cover;
+  filter: blur(28px) brightness(.45);
+  transform: scale(1.15);
+  pointer-events: none;
+}
+/* Lime corner brackets, on project footage frames only. */
+.frame--brackets::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--lime), var(--lime)) 0 0 / 18px 1px,
+    linear-gradient(var(--lime), var(--lime)) 0 0 / 1px 18px,
+    linear-gradient(var(--lime), var(--lime)) 100% 0 / 18px 1px,
+    linear-gradient(var(--lime), var(--lime)) 100% 0 / 1px 18px,
+    linear-gradient(var(--lime), var(--lime)) 0 100% / 18px 1px,
+    linear-gradient(var(--lime), var(--lime)) 0 100% / 1px 18px,
+    linear-gradient(var(--lime), var(--lime)) 100% 100% / 18px 1px,
+    linear-gradient(var(--lime), var(--lime)) 100% 100% / 1px 18px;
+  background-repeat: no-repeat;
+  opacity: .75;
+}
+/* 2 px playback hairline; home-v16-media.js sets --p (0..1) on the frame while a clip plays. */
+.scrub {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--lime);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.frame-open {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--pill);
+  background: var(--lime);
+  color: var(--ink);
+  font: 700 12.5px/1 var(--sans);
+  transition: background-color .2s;
+}
+html[data-language="en"] .frame-open { font: 600 13px/1 var(--latin); }
+.frame:hover .frame-open,
+.frame:focus-visible .frame-open { background: #fff; }
+
+/* Play / pause control that home-v16-media.js adds when clips may not autoplay
+   (reduced motion, Save-Data) and the clip is not inside a link or button. */
+.clip-toggle {
+  position: absolute;
+  z-index: 4;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(18,20,20,.88);
+  color: var(--white);
+  font: 600 13px/1 var(--latin);
+  cursor: pointer;
+}
+.clip-toggle:hover { background: var(--lime); color: var(--ink); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--lime);
+  color: var(--ink);
+  font: 700 12.5px/1 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, box-shadow .2s;
+}
+html[data-language="en"] .btn { font: 600 13px/1 var(--latin); }
+.btn:hover { background: #fff; }
+.btn .arr { font-family: var(--latin); font-weight: 500; }
+.btn--ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.btn--ghost:hover { background: rgba(255,255,255,.08); }
+.btn--ink { background: var(--ink); color: var(--white); }
+.btn--ink:hover { background: var(--forest); }
+.btn--ghost-ink { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20,22,22,.4); }
+.btn--ghost-ink:hover { background: rgba(20,22,22,.06); }
+.btn--lg { height: 52px; padding: 0 24px; font: 600 16px/1 var(--latin); }
+html[data-language="en"] .btn--lg { font: 600 16px/1 var(--latin); }
+
+/* ---------- NOW pulse ---------- */
+.pulse { position: relative; display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--coral);
+  border-radius: 50%;
+  animation: h16-pulse 2s ease-out infinite;
+}
+@keyframes h16-pulse { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after { animation: none; opacity: 0; }
+}

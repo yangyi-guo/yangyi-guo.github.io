@@ -1,0 +1,303 @@
+/* Graphite is the only homepage palette. Keep all dark surfaces neutral so
+   older forest token names cannot reintroduce green-tinted bands. */
+
+:root {
+  --deep: #121414;
+  --deep-2: #181b1b;
+  --band-forest: #0f1111;
+  --band-black: #0a0b0b;
+  --mat: #141616;
+  --dim: rgba(255,255,255,.66);
+  --line-l: rgba(255,255,255,.16);
+  --forest: #1c1f1f;
+  --forest-deep: #0f1111;
+  --paper: #f1f1ef;
+  --paper-2: #e6e6e3;
+  --ink: #141616;
+  --ink-2: #55595b;
+  --line: rgba(23,25,27,.18);
+  --line-light: rgba(255,255,255,.18);
+}
+
+/* Final graphite pass for legacy overlay rules. */
+:root {
+  --ink: #141616;
+  --ink-2: #50555a;
+  --forest: #1c1f1f;
+  --forest-deep: #0f1111;
+  --line: rgba(20,22,22,.18);
+}
+.project-view :is(.motion-chapter, .force-chapter, .teleop-chapter, .ego-chapter,
+  .humanoid-ego-chapter, .mimic-chapter) { background: var(--paper); }
+.project-view :is(.motion-lab, .motion-stage, .motion-copy, .motion-controls,
+  .force-lab, .teleop-lab, .ego-lab, .ego-stage, .g1-proof, .next-project) {
+  background: var(--deep);
+}
+.project-view :is(.motion-controls label, .force-lab aside label, .hero-relay-node,
+  .media-expand) { background: var(--deep-2); }
+.project-view .hero-relay-node { color: var(--white); }
+.on-paper .chip--data { box-shadow: inset 0 0 0 1px rgba(20,22,22,.55); }
+.on-paper .chip--sch { border-color: rgba(20,22,22,.45); }
+.btn--ghost-ink { box-shadow: inset 0 0 0 1px rgba(20,22,22,.4); }
+.btn--ghost-ink:hover { background: rgba(20,22,22,.06); }
+.ts-track { border-bottom-color: rgba(20,22,22,.35); }
+.tyear::before, .dock-nav a:hover { background-color: rgba(20,22,22,.045); }
+.dock-rail { background: rgba(20,22,22,.24); }
+.home-view #path .dock-foot i { color: rgba(20,22,22,.35); }
+.home-view #path .dock-foot a { border-bottom-color: rgba(20,22,22,.4); }
+
+/* Locked round-6 system. The hero remains cinematic, the Path keeps its dark
+   stage, and the project/news bands use a quiet engineer's notebook ground. */
+:root {
+  --paper: #eef0ee;
+  --paper-2: #e3e7e5;
+  --ink: #14191b;
+  --ink-2: #435057;
+  --deep: #171c1e;
+  --deep-2: #202729;
+  --band-forest: #eef0ee;
+  --band-black: #111516;
+  --mat: #1b2224;
+  --coral: #b65342;
+  --coral-text: #963c2d;
+  --lime: #d6e96f;
+  --blue: #b5d4df;
+  --line: rgba(20,25,27,.18);
+  --line-l: rgba(255,255,255,.2);
+}
+
+body { background: var(--paper); color: var(--ink); }
+.h16-projects { background: var(--paper); color: var(--ink); }
+.h16-news { background: var(--paper-2); color: var(--ink); }
+.h16-contact { background: var(--band-black); color: var(--white); }
+
+.h16-projects .h-sec,
+.h16-projects .feature-head .h-proj,
+.h16-projects .feature-sub,
+.h16-projects .feature-copy,
+.h16-projects .feature-role,
+.h16-projects .feature-facts dd,
+.h16-projects .feature-tags,
+.h16-projects .feature-chapters .ch-t,
+.h16-projects .feature-xref { color: var(--ink); }
+.h16-projects .proj-intro { color: var(--ink-2); font-size: 17px; line-height: 1.65; }
+.h16-projects .proj-legend { border-top-color: var(--line); }
+.h16-projects .proj-legend li { color: var(--ink-2); }
+.h16-projects .feature { border-top-color: var(--line); }
+.h16-projects .feature-meta,
+.h16-projects .feature-role,
+.h16-projects .feature-tags { color: var(--ink-2); }
+.h16-projects .feature-role { border-left-color: var(--line); }
+.h16-projects .feature-role b { color: var(--ink); }
+.h16-projects .feature-facts dt { color: var(--coral-text); }
+.h16-projects .feature-facts dd { color: var(--ink-2); }
+.h16-projects .feature-facts .fact-note { color: #59666b; border-left-color: var(--coral); }
+.h16-projects .feature-xref { border-bottom-color: rgba(20,25,27,.35); }
+.h16-projects .feature-xref .xr-go { color: var(--coral-text); }
+.h16-projects .feature-chapters { border-color: var(--line); }
+.h16-projects .feature-chapters li + li { border-left-color: var(--line); }
+.h16-projects .feature-chapters .ch-s { color: var(--ink-2); }
+.h16-projects .feature-chapters .ch-s--k { color: #59666b; }
+.h16-projects .feature-chapters i { color: var(--coral-text); }
+
+.h16-projects .feature {
+  margin-top: clamp(64px, 9vh, 112px);
+  padding-top: 24px;
+}
+.h16-projects .feature-twin {
+  grid-template-rows: auto;
+  margin-top: 30px;
+}
+.h16-projects .feature-twin > .feature-frame,
+.h16-projects .feature-twin > .frame--fig {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.h16-projects .feature-twin > .frame--fig { aspect-ratio: 16 / 8; }
+.h16-projects .feature-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: 28px;
+}
+.h16-projects .feature-copy { font-size: 16px; line-height: 1.75; }
+.h16-projects .feature-role { font-size: 14px; line-height: 1.65; }
+.h16-projects .feature--rp0 {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.h16-projects .feature--rp0 .rp0-card-media {
+  height: min(55vw, 620px);
+  min-height: 320px;
+  background: #dfe5e3;
+  border-radius: var(--r);
+}
+.h16-projects .feature--rp0 .rp0-card-media img {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #dfe5e3;
+}
+
+/* RP0 event photos keep their source proportions on the homepage card. */
+.h16-projects .feature--rp0 .rp0-card-media img {
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  object-fit:contain;
+  transform:none;
+}
+@media (min-width:700px) {
+  .h16-projects .feature--rp0 .rp0-card-media { height:auto; min-height:0; }
+}
+.h16-projects .feature--rp0 .rp0-card-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px 18px;
+  padding: 26px 0 0;
+  color: var(--ink);
+}
+.h16-projects .feature--rp0 .rp0-card-copy .kicker,
+.h16-projects .feature--rp0 .rp0-card-copy .feature-sub,
+.h16-projects .feature--rp0 .rp0-card-copy .rp0-card-metrics,
+.h16-projects .feature--rp0 .rp0-card-copy .btn { grid-column: 2; }
+.h16-projects .feature--rp0 .rp0-card-copy .h-proj { color: var(--ink); }
+.h16-projects .feature--rp0 .feature-sub { color: var(--ink); font-size: 19px; }
+.h16-projects .feature--rp0 .rp0-card-metrics .chip { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.h16-projects .feature--rp0 .rp0-card-metrics .chip strong { color: var(--coral-text); }
+.h16-projects .feature--rp0 .rp0-card-copy .btn { justify-self: start; }
+.h16-projects .feature--compact {
+  display: block;
+  padding-top: 0;
+}
+.h16-projects .feature--compact .feature-media {
+  display: grid;
+  height: min(48vw, 540px);
+  aspect-ratio: auto;
+}
+.h16-projects .feature--compact .feature-compact-body { margin-top: 24px; }
+.h16-projects .feature--compact .feature-copy { max-width: 60ch; margin-top: 18px; }
+.h16-projects .h16-live-figure { background: var(--deep); border-color: transparent; border-radius: var(--r); }
+
+.h16-news .h-sec { color: var(--ink); }
+.h16-news .log-list { border-top-color: var(--ink); }
+.h16-news .log-list li { border-bottom-color: var(--line); }
+.h16-news .log-list p { color: var(--ink); }
+.h16-news .kit h3, .h16-news .kit h4 { border-top-color: var(--ink); }
+
+@media (max-width: 699px) {
+  .h16-projects .feature { margin-top: 62px; }
+  .h16-projects .feature--rp0 .rp0-card-media { height: 78vw; min-height: 220px; }
+  .h16-projects .feature--rp0 .rp0-card-copy { display: block; padding-top: 20px; }
+  .h16-projects .feature--rp0 .rp0-card-copy > * { margin-top: 12px; }
+  .h16-projects .feature--rp0 .rp0-card-copy .feature-n { margin-top: 0; }
+  .h16-projects .feature--rp0 .feature-sub { font-size: 17px; }
+  .h16-projects .feature-foot { grid-template-columns: 1fr; gap: 22px; }
+  .h16-projects .feature--compact .feature-media { height: 62vw; min-height: 220px; }
+  .h16-projects .feature-head--compact .feature-sub { margin-left: 0; }
+}
+
+/* Dark surfaces need a visible lime keyboard ring against graphite. */
+:is(.on-dark, .project-view, .menu-panel, .site-header.band-dark) :focus-visible {
+  outline-color: var(--lime);
+}
+:is(.media-toggle, .g1-proof-play, .a3u-play, .media-expand):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(10,11,11,.9);
+}
+
+/* Keep lime as a dark-band interaction accent and reserve paper for neutral
+   text, so the graphite hierarchy stays legible over every section. */
+.home-view .hero-kicker,
+.home-view .hero-links a::after,
+.home-view .hero-media figcaption b { color: var(--dim); }
+.home-view .hero-affiliation { color: var(--white); }
+.tbar.is-on { box-shadow: 0 0 0 2px var(--ink); }
+.dock-nav li.is-next a:hover { color: var(--white); background: var(--ink); }
+.dock-nav li.is-next a:hover u { color: var(--white); }
+.dp-cap { background: linear-gradient(to top, rgba(10,11,11,.86), rgba(10,11,11,0)); }
+
+/* Legacy interactive figures load before this lock. Keep their high-specificity
+   dark and pale surfaces on the same neutral graphite palette. */
+#motion-lab.pm-root,
+#motion-lab .pm-aside,
+#motion-lab .pm-field video,
+.project-view .ctl-teleop-plot,
+.project-view .teleop-recording-frame,
+.project-view .contact-demo,
+.project-view .media-viewer {
+  background: var(--deep);
+}
+#motion-lab .pm-tabs button[aria-pressed="true"],
+#motion-lab .pm-view button[aria-pressed="true"],
+#motion-lab .pm-mode button[aria-pressed="true"],
+#motion-lab .pm-icon:first-child,
+.project-view .ctl-teleop-tabs button[aria-selected="true"],
+.project-view .ctl-teleop-load button,
+.project-view .ctl-teleop-icon:hover,
+.project-view .contact-demo button.contact-icon:hover {
+  color: var(--ink);
+  background: var(--lime);
+}
+#motion-lab .pm-icon:first-child { border-color: var(--lime); }
+#motion-lab .pm-aside,
+#motion-lab .pm-root,
+.project-view .ctl-teleop,
+.project-view .contact-demo {
+  --teleop-ink: var(--ink);
+  --teleop-paper: var(--paper);
+}
+.project-view .ctl-teleop-tabs button,
+.project-view .ctl-teleop-topline select,
+.project-view .ctl-teleop-icon,
+.project-view .contact-demo button.contact-icon,
+.project-view .contact-demo .contact-mode {
+  border-color: rgba(20,22,22,.24);
+}
+.project-view .ctl-teleop-tabs button,
+.project-view .ctl-teleop-video figcaption span,
+.project-view .ctl-teleop-source,
+.project-view .ctl-teleop-readout span,
+.project-view .contact-demo .contact-model-label,
+.project-view .contact-demo .contact-readouts span,
+.project-view .contact-demo .contact-constants,
+.project-view .contact-demo .contact-evidence,
+.project-view .contact-demo .contact-relation small {
+  color: var(--ink-2);
+}
+.project-view .ctl-teleop-plot { background: var(--deep); }
+.project-view .contact-demo { color: var(--ink); background: var(--paper); border-color: rgba(20,22,22,.18); }
+.project-view .media-viewer-close,
+.project-view .media-viewer-fullscreen { background: var(--deep-2); }
+
+@media (min-width: 1000px) {
+  .contact-grid { grid-template-rows: auto auto auto auto auto auto minmax(0, 1fr) auto; }
+  .contact-copy { grid-area: 4 / 1; }
+  .contact-interests { grid-area: 5 / 1; }
+  .contact-actions { grid-area: 6 / 1; }
+  .contact-links { grid-area: 4 / 2 / 8 / 3; }
+  .contact-loop { grid-area: 1 / 3 / 8 / 4; }
+  .h16-foot { grid-area: 8 / 1 / 9 / 4; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .contact-interests { grid-row: 5; }
+  .contact-actions { grid-row: 6; }
+  .contact-grid > .contact-links,
+  .contact-grid > .contact-loop { grid-row: 7; }
+}
+
+/* Contact has no video now: two columns, links on the right. */
+@media (min-width: 1000px) {
+  .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .contact-title { grid-area: 3 / 1 / 4 / 3; }
+  .contact-links { grid-area: 4 / 2 / 8 / 3; align-self: end; }
+  .h16-foot { grid-area: 8 / 1 / 9 / 3; }
+}
