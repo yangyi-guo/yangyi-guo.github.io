@@ -14,8 +14,7 @@
 
   function hydrate(video) {
     if (!video) return;
-    const mobileSrc = video.dataset.srcMobile;
-    const src = mobileSrc && matchMedia("(max-width: 699px)").matches ? mobileSrc : video.dataset.src;
+    const src = video.dataset.src;
     if (src && video.getAttribute("src") !== src) {
       video.preload = "metadata";
       video.src = src;
@@ -158,9 +157,7 @@
 
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting && visible(entry.target)
-        && !matchMedia("(prefers-reduced-motion: reduce)").matches
-        && !navigator.connection?.saveData) {
+      if (entry.isIntersecting && visible(entry.target)) {
         const video = hydrate(entry.target);
         const binding = bindings.get(video);
         if (video.autoplay && binding && !binding.autoplayStarted && !active

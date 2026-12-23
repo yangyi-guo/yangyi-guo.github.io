@@ -7,10 +7,13 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const lerp = (a, b, t) => a + (b - a) * t;
   const read = (object, path) => path.split(".").reduce((value, key) => value == null ? undefined : value[key], object);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection?.saveData === true;
   const rootElement = document.documentElement;
+  const previewMotion = { x: innerWidth * .68, y: innerHeight * .38, tx: innerWidth * .68, ty: innerHeight * .38, enabled: false };
+  const cursorMotion = { x: -80, y: -80, tx: -80, ty: -80, enabled: false };
   const stateTransitionTimers = new WeakMap();
   const storedLanguage = (() => {
     const query = new URLSearchParams(location.search).get("lang");
@@ -24,12 +27,10 @@
 
   const state = {
     language: storedLanguage,
-    project: null,       // the project page on screen (set once the open transition has run)
-    target: null,        // the project that is open or opening, set at once; null while closed or closing
-    returnY: null,       // homepage scroll position when the overlay opened, restored on close
-    returnHash: "",      // homepage URL hash at that moment, written back on close
-    returnToMenu: false, // opened from the Menu: focus goes back to #menu-toggle on close
-    openerSeen: false,   // the homepage opener was on screen when the project opened
+    project: null,
+
+
+
     a3u: "deployment",
     drawry: "upload",
     syncPlaying: false,
@@ -41,73 +42,24 @@
     a3uTimer: 0,
     menuOpener: null,
     projectOpener: null,
-    overlayDepth: 0,
-    a3uVisible: false,
   };
 
   function copy() { return CONTENT[state.language]; }
-  const localized = (value, fallback = "") => {
-    if (value && typeof value === "object") return value[state.language] || fallback;
-    return value || fallback;
-  };
-
-  // Copy that resolves to "" hides its element, so empty quote and note keys leave no gap.
-  // Only elements hidden by this rule (marked data-empty-hidden) are shown again when a
-  // language has text for them; elements hidden for other reasons are never touched.
-  function setCopy(element, value, html) {
-    if (value == null) return;
-    const current = html ? element.innerHTML : element.textContent;
-    if (current !== value) {
-      if (html) element.innerHTML = value;
-      else element.textContent = value;
-    }
-    if (value === "") {
-      if (!element.hidden) { element.hidden = true; element.dataset.emptyHidden = "true"; }
-    } else if (element.dataset.emptyHidden) {
-      element.hidden = false;
-      delete element.dataset.emptyHidden;
-    }
-  }
-
-  // Tab title: "<project> · <site title>" while a project page is open.
-  function projectHeading(id) { return id ? $(`[data-project-page="${id}"] .project-hero h1`) : null; }
-  function headingText(heading) {
-    if (!heading) return "";
-    // Split display headings (Manipulation & Control) carry their readable name in aria-label.
-    const label = heading.getAttribute("aria-label");
-    if (label) return label.trim();
-    const clone = heading.cloneNode(true);
-    clone.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove());
-    return clone.textContent.replace(/\s+/g, " ").trim();
-  }
-  function updateDocumentTitle() {
-    const base = copy().pageTitle;
-    const name = headingText(projectHeading(state.project));
-    document.title = name ? `${name} · ${base}` : base;
-  }
-
   function applyCopy() {
-    $$('[data-copy]').forEach((element) => setCopy(element, read(copy(), element.dataset.copy), false));
-    $$('[data-copy-html]').forEach((element) => setCopy(element, read(copy(), element.dataset.copyHtml), true));
+    $$('[data-copy]').forEach((element) => {
+      const value = read(copy(), element.dataset.copy);
+      if (value != null) element.textContent = value;
+    });
+    $$('[data-copy-html]').forEach((element) => {
+      const value = read(copy(), element.dataset.copyHtml);
+      if (value != null) element.innerHTML = value;
+    });
     $$('[data-copy-content]').forEach((element) => {
       const value = read(copy(), element.dataset.copyContent);
       if (value != null) element.setAttribute("content", value);
     });
-    $$('[data-copy-aria]').forEach((element) => {
-      const value = read(copy(), element.dataset.copyAria);
-      if (typeof value === "string") element.setAttribute("aria-label", value);
-    });
-    $$('[data-copy-alt]').forEach((element) => {
-      const value = read(copy(), element.dataset.copyAlt);
-      if (typeof value === "string") element.alt = value;
-    });
     document.documentElement.lang = state.language === "zh" ? "zh-CN" : "en";
     document.documentElement.dataset.language = state.language;
-    const canonical = $("link[rel='canonical']");
-    const ogUrl = $("meta[property='og:url']");
-    const localizedUrl = state.language === "zh" ? "https://yangyi-guo.github.io/?lang=zh" : "https://yangyi-guo.github.io/";
-    if (canonical) canonical.href = localizedUrl;
-    if (ogUrl) ogUrl.content = localizedUrl;
     $$('a[href^="resume.html"]').forEach(link => {
       const url = new URL(link.getAttribute("href"), location.href);
       url.searchParams.set("lang", state.language);
@@ -116,16 +68,13 @@
     $("#hero-title")?.setAttribute("aria-label", copy().hero.titleText);
     $("#menu-panel")?.setAttribute("aria-label", state.language === "zh" ? "项目导航" : "Project navigation");
     $("#language-toggle")?.setAttribute("aria-label", state.language === "zh" ? "Switch to English" : "切换到中文");
-    $("#language-toggle")?.setAttribute("lang", state.language === "zh" ? "en" : "zh-CN");
     $("#language-toggle").textContent = state.language === "zh" ? "EN" : "中文";
-    updateDocumentTitle();
+    document.title = copy().pageTitle;
     updateVideoControl($("#hero-video"), $("#hero-play"));
     updateVideoControl($("#a3u-video"), $("#a3u-play"));
     updateVideoControl($("#mimiclite-g1-video"), $("#mimiclite-g1-play"));
     updateVideoControl($("#path-origin-video"), $("#path-origin-play"));
-    // The hero scroll cue points at the Path; a data-copy-aria key, if the markup has one, wins.
-    const heroScroll = $(".hero-scroll");
-    if (heroScroll && !heroScroll.hasAttribute("data-copy-aria")) heroScroll.setAttribute("aria-label", state.language === "zh" ? "滚动到我的路径" : "Scroll to my path");
+    $(".hero-scroll")?.setAttribute("aria-label", state.language === "zh" ? "滚动到近期工作" : "Scroll to current work");
     updateSyncControl();
     window.PortfolioMedia?.localize();
   }
@@ -160,16 +109,6 @@
     video.play().catch(() => {});
   }
 
-  function refreshA3UPlayback() {
-    const video = $("#a3u-video");
-    if (!video) return;
-    if (!state.a3uVisible || state.project !== "humanoid" || video.hidden) {
-      video.pause();
-      return;
-    }
-    playQuiet(video);
-  }
-
   function updateVideoControl(video, button) {
     if (!video || !button) return;
     const playing = !video.paused && !video.ended;
@@ -182,14 +121,7 @@
     button.dataset.videoBound = "true";
     ["play", "pause", "ended"].forEach((eventName) => video.addEventListener(eventName, () => updateVideoControl(video, button)));
     button.addEventListener("click", async () => {
-      if (!video.paused) {
-        video.dataset.userPaused = "true";
-        delete video.dataset.userPlay;
-        video.pause();
-        return;
-      }
-      delete video.dataset.userPaused;
-      video.dataset.userPlay = "true";
+      if (!video.paused) { video.pause(); return; }
       window.PortfolioMedia?.hydrate(video);
       try { await video.play(); } catch { updateVideoControl(video, button); }
     });
@@ -304,18 +236,18 @@
         image.hidden = true;
         video.hidden = false;
         setVideo(video, item.src, item.poster);
-        video.setAttribute("aria-label", localized(item.alt, item.title));
+        video.setAttribute("aria-label", item.alt || item.title);
         playQuiet(video);
       } else {
         video.pause();
         video.hidden = true;
         image.hidden = false;
         image.src = item.src;
-        image.alt = localized(item.alt, item.title);
+        image.alt = item.alt || item.title;
       }
       $(`#${prefix}-kicker`) && ($(`#${prefix}-kicker`).textContent = item.kicker);
       $(`#${prefix}-title`) && ($(`#${prefix}-title`).textContent = item.title);
-      if (context === "work" && $("#work-preview-label")) {
+      if (context === "work") {
         $("#work-preview-label").textContent = `${id === "egocentric" ? "CURRENT" : "PROJECT"} / ${id.toUpperCase()}`;
         $("#work-preview-caption").textContent = item.caption;
       }
@@ -339,7 +271,7 @@
     if (open) {
       home.inert = true;
       project.inert = true;
-      setPreview(state.project || $("[data-menu-preview]")?.dataset.menuPreview || "rp0", "menu");
+      setPreview(state.project || "egocentric", "menu");
       setTimeout(() => $("[data-menu-preview].is-active")?.focus(), 180);
     } else {
       pausePreview("menu");
@@ -347,11 +279,7 @@
       project.inert = !state.project;
       if (restoreFocus && state.menuOpener?.focus) requestAnimationFrame(() => state.menuOpener.focus({ preventScroll: true }));
     }
-    refreshHomeMedia();
   }
-
-  // Homepage clips belong to home-v16-media.js; it also watches body classes, this is a safety net.
-  function refreshHomeMedia() { window.Home16?.refreshMedia?.(); }
 
   function refreshProjectVisuals(id) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -374,233 +302,66 @@
     transition.finished.then(cleanup, cleanup);
   }
 
-  // ---------- Project pages: #project/<id> and #project/<id>/<chapter> ----------
-  const PROJECT_ROUTE = /^#project\/(rp0|egocentric|humanoid|manipulation|drawry)(?:\/([a-z0-9-]+))?$/;
-  const ANCHOR_OFFSET = 80; // clears the fixed header when a chapter is opened directly
-  let booted = false;       // the first route on load skips the view transition
-  let routedHash = location.hash;
-  // The homepage hash last routed to (a Path stage, a section): a project opened by a history
-  // step closes back to it.
-  let homeHash = /^#project\//.test(location.hash) ? "" : location.hash;
-  let anchorSettle = null;
-
-  // popstate and hashchange can both fire for one navigation: route a hash once, and keep
-  // our own history writes in step so they are not routed again.
-  function writeHistory(push, url, data = {}) {
-    history[push ? "pushState" : "replaceState"](data, "", url);
-    routedHash = location.hash;
-    if (!/^#project\//.test(location.hash)) homeHash = location.hash;
-  }
-  const homeUrl = (hash = "") => `${location.pathname}${location.search}${hash}`;
-
-  // A chapter anchor must name an element inside that project's page. "a3u-stability" is a
-  // view of the A3U explorer (its stability stage), not an element id. Anything else is ignored.
-  function projectAnchor(id, anchor) {
-    if (!anchor || !/^[a-z0-9-]+$/.test(anchor)) return null;
-    if (anchor === "a3u-stability") return id === "humanoid" && $("#a3u-explorer") ? anchor : null;
-    const target = document.getElementById(anchor);
-    return target?.closest(`[data-project-page="${id}"]`) ? anchor : null;
-  }
-
-  function setA3UStage(stage) {
-    state.a3u = canonicalA3UStage(stage);
-    renderA3U();
-  }
-
-  // Scroll #project-view so the chapter sits 80 px below its top edge. The first pass may run
-  // before fonts, posters and the A3U stage swap settle, so a few more passes follow until
-  // the reader scrolls, clicks or types inside the page.
-  function scrollProjectTo(id, anchor, smooth = false) {
-    anchorSettle?.cancel();
-    anchorSettle = null;
-    const view = $("#project-view");
-    if (!view || !anchor || state.project !== id) return;
-    if (anchor === "a3u-stability" && state.a3u !== "stability") setA3UStage("stability");
-    const target = anchor === "a3u-stability" ? $("#a3u-explorer") : document.getElementById(anchor);
-    if (!target) return;
-    // display: contents (the A3U explorer on wide screens) has no box of its own: use its children.
-    const layoutTop = (element) => {
-      if (element.getClientRects().length) return element.getBoundingClientRect().top;
-      const tops = [...element.children].map(layoutTop).filter((top) => top != null);
-      return tops.length ? Math.min(...tops) : null;
-    };
-    const place = (behavior = "instant") => {
-      if (state.project !== id || !view.offsetHeight) return;
-      const targetTop = layoutTop(target);
-      if (targetTop == null) return;
-      const box = view.getBoundingClientRect();
-      const scale = box.height / view.offsetHeight || 1; // the page scales in from .988 while it opens
-      const top = view.scrollTop + (targetTop - box.top) / scale - ANCHOR_OFFSET;
-      view.scrollTo({ top: Math.max(0, Math.round(top)), behavior });
-      if (behavior !== "instant") return;
-      // A jump to a chapter is not the reader scrolling down: keep the header the offset clears.
-      state.lastScroll = view.scrollTop;
-      $("#site-header")?.classList.remove("is-hidden");
-    };
-    place(smooth && !reduceMotion ? "smooth" : "instant");
-    if (smooth) return;
-    let stopped = false;
-    const stopEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const stop = () => { stopped = true; };
-    stopEvents.forEach((name) => view.addEventListener(name, stop, { passive: true, once: true }));
-    const again = () => { if (!stopped) place(); };
-    const timers = [0, 180, 450, 1000, 1800].map((delay) => setTimeout(() => requestAnimationFrame(again), delay));
-    // Fonts the newly shown page needs start loading at its first layout: wait for them after a frame.
-    requestAnimationFrame(() => document.fonts?.ready.then(again));
-    if (document.readyState !== "complete") addEventListener("load", again, { once: true });
-    // One more pass when the open animation (scale .988 → 1) has finished, however slow the frame rate.
-    const opened = (event) => {
-      if (event.target !== view || event.propertyName !== "transform") return;
-      view.removeEventListener("transitionend", opened);
-      again();
-    };
-    view.addEventListener("transitionend", opened);
-    anchorSettle = {
-      cancel() {
-        stopped = true;
-        timers.forEach(clearTimeout);
-        stopEvents.forEach((name) => view.removeEventListener(name, stop));
-        view.removeEventListener("transitionend", opened);
-      },
-    };
-  }
-
-  const onScreen = (element) => {
-    const box = element?.getBoundingClientRect();
-    return Boolean(box && box.width && box.bottom > 0 && box.top < innerHeight);
-  };
-  const canFocus = (element) => Boolean(element?.isConnected && !element.closest("[inert], [hidden]") && element.getClientRects().length);
-
-  function openProject(id, updateHistory = true, trigger = null, anchor = null) {
-    const page = $(`[data-project-page="${id}"]`);
-    if (!page) return;
-    const view = $("#project-view");
-    const chapter = projectAnchor(id, anchor || trigger?.dataset?.openAnchor || null);
-    const url = `#project/${id}${chapter ? `/${chapter}` : ""}`;
-
-    // Already on this page (a history step or a chapter link inside it): move within the page.
-    if (state.target === id && state.project === id && view.classList.contains("is-open")) {
-      const fromMenu = Boolean(document.activeElement?.closest?.("#menu-panel"));
-      toggleMenu(false, false);
-      if (updateHistory && location.hash !== url) {
-        writeHistory(true, url, { project: id });
-        state.overlayDepth += 1;
-      }
-      if (chapter) scrollProjectTo(id, chapter, true);
-      else view.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      if (fromMenu) $(".project-back", page)?.focus({ preventScroll: true });
-      return;
-    }
-
-    const fromHome = !state.target;
-    state.target = id;
-    anchorSettle?.cancel();
+  function openProject(id, updateHistory = true) {
+    if (!$( `[data-project-page="${id}"]`)) return;
     window.PortfolioMedia?.close();
     $("#hero-video")?.pause();
     $$("#project-view video").forEach(video => video.pause());
     $("#path-origin-video")?.pause();
     if (id !== "humanoid") { pauseSync(); $("#a3u-video")?.pause(); $("#mimiclite-g1-video")?.pause(); }
     if (id !== "manipulation") pauseControlLabs();
-    if (chapter === "a3u-stability") state.a3u = "stability";
-
-    // Clicks pass their trigger in (Safari does not focus a clicked button). Hash and history
-    // routes have none: they count as direct links, never as reopening a focused card.
-    const opener = trigger || null;
-    const homeView = $("#home-view");
-    const homeOpener = opener && homeView.contains(opener) ? opener : null;
-    if (fromHome) {
-      // Remember where the reader was; closing comes back to this spot and URL, never to #projects.
-      state.returnY = scrollY;
-      state.returnHash = /^#project\//.test(location.hash) ? homeHash : location.hash;
-    }
-    // Focus on close: a homepage opener gets it back; from the Menu, #menu-toggle; after
-    // "Next project", a direct link or a history step, the card of the page being closed.
-    state.projectOpener = homeOpener;
-    state.openerSeen = Boolean(homeOpener && onScreen(homeOpener));
-    state.returnToMenu = !homeOpener && Boolean(opener?.closest("#menu-panel"));
-
-    // Title morph from the card or Path stage heading, only when the page opens at its top.
-    const sourceTitle = !chapter && homeOpener && onScreen(homeOpener)
-      ? homeOpener.closest(".feature, .dock-panel")?.querySelector("h3") || null
-      : null;
-    const targetTitle = $(".project-hero h1", page);
+    const view = $("#project-view");
+    const sourceTitle = $(`.work-row[data-project="${id}"] .work-name`);
+    const targetTitle = $(`[data-project-page="${id}"] .project-hero h1`);
+    state.projectOpener = sourceTitle?.closest(".work-row") || document.activeElement?.closest?.(`[data-open-project="${id}"]`) || document.activeElement;
     toggleMenu(false, false);
     pausePreview("work");
     $(".work-preview")?.classList.remove("is-visible");
-
     const activate = () => {
-      if (state.target !== id) return false; // superseded by a later open or a close
       state.project = id;
-      $$('[data-project-page]').forEach((item) => { item.hidden = item !== page; });
+      $$('[data-project-page]').forEach((page) => { page.hidden = page.dataset.projectPage !== id; });
       view.hidden = false;
       view.inert = false;
-      view.setAttribute("role", "dialog");
-      view.setAttribute("aria-modal", "true");
-      if (targetTitle) {
-        if (!targetTitle.id) targetTitle.id = `project-heading-${id}`;
-        view.setAttribute("aria-labelledby", targetTitle.id);
-      }
       view.scrollTop = 0;
-      $$('img', page).forEach((image) => {
-        image.loading = "lazy";
-        image.decoding = "async";
-      });
-      $$('video[data-poster]', page).forEach((video) => {
-        video.poster = video.dataset.poster;
-        video.removeAttribute("data-poster");
-      });
-      homeView.inert = true;
+      view.classList.add("is-open");
+      $("#home-view").inert = true;
       document.body.classList.add("project-open");
       state.lastScroll = 0;
       $("#site-header").classList.remove("is-hidden");
-      if (updateHistory) {
-        writeHistory(true, url, { project: id });
-        state.overlayDepth += 1;
-      }
+      if (updateHistory) history.pushState({ project: id }, "", `#project/${id}`);
+
       if (id === "humanoid") { renderA3U(); initSyncMedia(); }
       if (id === "manipulation") renderControlLabs();
       if (id === "drawry") renderDrawry();
       refreshProjectVisuals(id);
-      updateDocumentTitle();
-      refreshHomeMedia();
-      onScroll(); // progress bar and header state now follow the project page
-      if (targetTitle) {
-        targetTitle.setAttribute("tabindex", "-1");
-        targetTitle.focus({ preventScroll: true });
-      }
-      // Chapter links land on the chapter: placed now, then settled again over the next frames.
-      if (chapter) scrollProjectTo(id, chapter);
-      return true;
     };
-    if (!reduceMotion && document.startViewTransition && booted) {
-      // Only one element may hold the shared name per snapshot: source before, target after.
-      sourceTitle?.style.setProperty("view-transition-name", "project-title");
-      const transition = document.startViewTransition(() => {
-        sourceTitle?.style.removeProperty("view-transition-name");
-        if (!activate()) return;
-        if (sourceTitle) targetTitle?.style.setProperty("view-transition-name", "project-title");
-        view.classList.add("is-open");
-      });
+    if (!reduceMotion && document.startViewTransition) {
+      sourceTitle?.style.setProperty("view-transition-name","project-title");
+      targetTitle?.style.setProperty("view-transition-name","project-title");
+      const transition = document.startViewTransition(activate);
       settleProjectTransition(transition, sourceTitle, targetTitle);
-    } else if (activate()) {
-      requestAnimationFrame(() => { if (state.project === id) view.classList.add("is-open"); });
+    } else {
+      view.hidden = false;
+      view.inert = false;
+      $$('[data-project-page]').forEach((page) => { page.hidden = page.dataset.projectPage !== id; });
+      state.project = id;
+      view.scrollTop = 0;
+      $("#home-view").inert = true;
+      document.body.classList.add("project-open");
+      state.lastScroll = 0;
+      $("#site-header").classList.remove("is-hidden");
+      if (updateHistory) history.pushState({ project: id }, "", `#project/${id}`);
+
+      if (id === "humanoid") { renderA3U(); initSyncMedia(); }
+      if (id === "manipulation") renderControlLabs();
+      if (id === "drawry") renderDrawry();
+      refreshProjectVisuals(id);
+      requestAnimationFrame(() => view.classList.add("is-open"));
     }
-    setTimeout(() => {
-      if (state.project !== id || document.activeElement !== document.body) return;
-      const heading = $(".project-hero h1", page);
-      if (heading) {
-        heading.setAttribute("tabindex", "-1");
-        heading.focus({ preventScroll: true });
-      }
-    }, 650);
+    setTimeout(() => $(`[data-project-page="${id}"] .project-back`)?.focus({ preventScroll: true }), 650);
   }
 
-  function closeProject(updateHistory = true, restore = true) {
-    if (!state.target) return; // closed, or already closing
-    const previousProject = state.target;
-    state.target = null;
-    anchorSettle?.cancel();
-    anchorSettle = null;
+  function closeProject(updateHistory = true, restoreFocus = true) {
     const view = $("#project-view");
     window.PortfolioMedia?.close();
     $$("#project-view video").forEach(video => video.pause());
@@ -608,89 +369,38 @@
     $("#a3u-video")?.pause();
     $("#mimiclite-g1-video")?.pause();
     pauseControlLabs();
-    const homeView = $("#home-view");
-    const homeOpener = state.projectOpener?.isConnected && homeView.contains(state.projectOpener) ? state.projectOpener : null;
-    const toMenu = state.returnToMenu;
-    const openerSeen = state.openerSeen;
-    const returnY = state.returnY;
-    const returnHash = state.returnHash || "";
-    // Fallback opener: the card of the page being closed (its open button, then its footage).
-    const feature = $(`.feature[data-project="${previousProject}"]`);
-    const fallbacks = feature ? [$(".feature-open", feature), $("[data-open-project]", feature), $(".feature-media", feature)].filter(Boolean) : [];
-    const focusTargets = [toMenu ? $("#menu-toggle") : null, homeOpener, ...fallbacks].filter(Boolean);
-    const morphTo = (homeOpener || (toMenu ? null : fallbacks[0]))?.closest(".feature, .dock-panel")?.querySelector("h3") || null;
-    const sourceTitle = projectHeading(previousProject);
-    state.projectOpener = null;
-    state.returnToMenu = false;
-    state.openerSeen = false;
-    state.returnY = null;
-    state.returnHash = "";
-
+    const previousProject = state.project;
+    const returnAnchor = "projects";
+    const sourceTitle = previousProject ? $(`[data-project-page="${previousProject}"] .project-hero h1`) : null;
+    const targetTitle = previousProject ? $(`.work-row[data-project="${previousProject}"] .work-name`) : null;
     const deactivate = () => {
       state.project = null;
       view.classList.remove("is-open");
       view.inert = true;
-      view.setAttribute("role", "region");
-      view.removeAttribute("aria-modal");
-      view.removeAttribute("aria-labelledby");
       document.body.classList.remove("project-open");
-      homeView.inert = false;
-      if (updateHistory) {
-        if (state.overlayDepth > 0) {
-          const depth = state.overlayDepth;
-          state.overlayDepth = 0;
-          history.go(-depth);
-        } else writeHistory(true, homeUrl(returnHash), {});
-      } else state.overlayDepth = 0;
-      updateDocumentTitle();
-      if (restore) {
-        // Back to the same place on the homepage: no jump to #projects.
-        if (returnY != null) scrollTo({ top: returnY, behavior: "instant" });
-        // A card that moved while the page was open (language switch, resize) is brought back into view.
-        if (openerSeen && homeOpener?.closest(".feature")) {
-          const bounds = homeOpener.getBoundingClientRect();
-          if (bounds.top < 84 || bounds.bottom > innerHeight) homeOpener.scrollIntoView({ block: "center", behavior: "instant" });
-        }
-      }
-      // Back on the homepage: the header shows, and scroll direction is measured from here,
-      // not from the project page's own scroll position.
-      state.lastScroll = scrollY;
-      $("#site-header")?.classList.remove("is-hidden");
-      onScroll();
-      refreshHomeMedia();
-      if (restore) focusTargets.find(canFocus)?.focus({ preventScroll: true });
+      $("#home-view").inert = false;
+      if (updateHistory) history.pushState({}, "", `#${returnAnchor}`);
     };
     if (!reduceMotion && document.startViewTransition) {
-      const morph = Boolean(morphTo && onScreen(sourceTitle));
-      if (morph) sourceTitle.style.setProperty("view-transition-name", "project-title");
-      const transition = document.startViewTransition(() => {
-        sourceTitle?.style.removeProperty("view-transition-name");
-        deactivate();
-        if (morph && onScreen(morphTo)) morphTo.style.setProperty("view-transition-name", "project-title");
-      });
-      settleProjectTransition(transition, sourceTitle, morphTo);
+      sourceTitle?.style.setProperty("view-transition-name","project-title");
+      targetTitle?.style.setProperty("view-transition-name","project-title");
+      const transition = document.startViewTransition(deactivate);
+      settleProjectTransition(transition, sourceTitle, targetTitle);
     } else deactivate();
     setTimeout(() => {
-      if (state.project || state.target) return;
+      if (state.project) return;
       view.hidden = true;
       $$('[data-project-page]').forEach((page) => { page.hidden = true; });
-      homeView.inert = false;
-      if (restore && document.activeElement === document.body) focusTargets.find(canFocus)?.focus({ preventScroll: true });
+      $("#home-view").inert = false;
+      if (updateHistory) $(`#${returnAnchor}`)?.scrollIntoView({ block: "start" });
+      if (restoreFocus && state.projectOpener?.focus) state.projectOpener.focus({ preventScroll: true });
     }, 700);
   }
 
   function routeFromHash() {
-    routedHash = location.hash;
-    const match = location.hash.match(PROJECT_ROUTE);
-    if (match) {
-      const [, id, anchor] = match;
-      const chapter = projectAnchor(id, anchor);
-      if (anchor && !chapter) writeHistory(false, `#project/${id}`, history.state); // unknown chapter: drop it
-      openProject(id, false, null, chapter);
-      return;
-    }
-    if (!/^#project\//.test(location.hash)) homeHash = location.hash;
-    if (state.target) closeProject(false);
+    const match = location.hash.match(/^#project\/(egocentric|humanoid|manipulation|drawry)$/);
+    if (match) openProject(match[1], false);
+    else if (state.project) closeProject(false);
   }
 
   const A3U_STAGE_ORDER = ["deployment", "model", "collision", "retarget", "policy", "stability", "teleop"];
@@ -814,28 +524,27 @@
       if (isImage && image && imageLink) {
         const source = meta.image || stage.image || "assets/media/mimiclite-a3u-mujoco.png";
         image.src = source;
-        image.alt = localized(meta.alt, localized(stage.alt, "A3U model or diagnostic evidence"));
+        image.alt = meta.alt || stage.alt || "A3U model or diagnostic evidence";
         imageLink.href = source;
         imageLink.setAttribute("aria-label", humanoidOpenLabel());
         imageLink.title = humanoidOpenLabel();
       }
       if (secondaryLink && secondaryImage && secondary) {
         secondaryImage.src = secondary.image || "";
-        secondaryImage.alt = localized(secondary.alt, "Secondary diagnostic evidence");
+        secondaryImage.alt = secondary.alt || "Secondary diagnostic evidence";
         secondaryLink.href = secondary.image || "#";
         if (secondaryLabel) secondaryLabel.textContent = selected === "stability" ? "GAIN / Kp · Kd" : "SECONDARY EVIDENCE";
       }
       if (isVideo && video) {
         setVideo(video, meta.src || "assets/media/mimiclite-retarget-sim.mp4", meta.poster || "assets/media/mimiclite-retarget-sim-poster.jpg");
-        if (meta.fullSrc) video.dataset.fullSrc = meta.fullSrc;
-        video.setAttribute("aria-label", localized(meta.alt, "PICO target motion and simulated policy response"));
-        refreshA3UPlayback();
+        video.setAttribute("aria-label", meta.alt || "PICO target motion and simulated policy response");
+        if (state.project === "humanoid") playQuiet(video);
       } else video?.pause();
       window.PortfolioMedia?.attach(explorer);
       visual.dataset.mediaType = meta.type;
       media?.classList.remove("is-changing");
     }, 120);
-    $$('button[data-a3u]').forEach((button) => {
+    $$('[data-a3u]').forEach((button) => {
       const active = canonicalA3UStage(button.dataset.a3u) === selected;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
@@ -880,7 +589,7 @@
   function syncVideos() { return [$("#sync-zed"),$("#sync-pose"),$("#sync-g1")].filter(Boolean); }
   function initSyncMedia() {
     const videos=syncVideos(); if (!videos.length) return;
-    videos.forEach((video) => { video.muted=true; video.playsInline=true;if(!video.dataset.syncBound){video.addEventListener("ended",pauseSync);video.addEventListener("loadedmetadata",()=>{if(state.syncRatio!=null)setSyncRatio(state.syncRatio);updateSyncTime();});video.dataset.syncBound="true";} });
+    videos.forEach((video) => { video.muted=true; video.playsInline=true;window.PortfolioMedia?.hydrate(video);if(!video.dataset.syncBound){video.addEventListener("ended",pauseSync);video.addEventListener("loadedmetadata",()=>{if(state.syncRatio!=null)setSyncRatio(state.syncRatio);updateSyncTime();});video.dataset.syncBound="true";} });
     updateSyncTime();
     updateSyncStatus();
   }
@@ -989,27 +698,9 @@
     bindVideoControl($("#a3u-video"), $("#a3u-play"));
     bindVideoControl($("#mimiclite-g1-video"), $("#mimiclite-g1-play"));
     bindVideoControl($("#path-origin-video"), $("#path-origin-play"));
-    const a3uExplorer = $("#a3u-explorer");
-    if (a3uExplorer && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        const entry = entries[entries.length - 1];
-        state.a3uVisible = Boolean(entry?.isIntersecting && entry.intersectionRatio >= .35);
-        refreshA3UPlayback();
-      }, { threshold: [0, .35, .6, 1] });
-      observer.observe(a3uExplorer);
-    } else state.a3uVisible = Boolean(a3uExplorer && onScreen(a3uExplorer));
     $("#language-toggle").addEventListener("click",()=>setLanguage(state.language==="zh"?"en":"zh"));
     $("#menu-toggle").addEventListener("click",()=>toggleMenu());
-    $(".skip-link")?.addEventListener("click", (event) => {
-      event.preventDefault();
-      const target = state.project
-        ? $(".project-hero h1", $(`[data-project-page="${state.project}"]`))
-        : $("#main");
-      if (!target) return;
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-    });
-    $("[data-home-link]").addEventListener("click",event=>{event.preventDefault();const hadProject=Boolean(state.target);toggleMenu(false,false);if(hadProject)closeProject(false,false);writeHistory(true,"#home");setTimeout(()=>$("#home")?.scrollIntoView({block:"start"}),hadProject?720:0);});
+    $("[data-home-link]").addEventListener("click",event=>{event.preventDefault();const hadProject=Boolean(state.project);toggleMenu(false,false);if(hadProject)closeProject(false,false);history.pushState({},"","#home");setTimeout(()=>$("#home")?.scrollIntoView({block:"start"}),hadProject?720:0);});
     document.addEventListener("keydown",(event)=>{
       const menuOpen = $("#menu-panel").classList.contains("is-open");
       if (menuOpen && event.key === "Tab") {
@@ -1019,35 +710,12 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         else if (!focusable.includes(document.activeElement)) { event.preventDefault(); first.focus(); }
       }
-      if(event.key==="Escape"&&!window.PortfolioMedia?.isOpen){if(menuOpen)toggleMenu(false);else if(state.target)closeProject();}
+      if(event.key==="Escape"&&!window.PortfolioMedia?.isOpen){if(menuOpen)toggleMenu(false);else if(state.project)closeProject();}
     });
     $$('[data-menu-preview]').forEach(button=>{button.addEventListener("mouseenter",()=>setPreview(button.dataset.menuPreview,"menu"));button.addEventListener("focus",()=>setPreview(button.dataset.menuPreview,"menu"));});
-    // Delegated, so project buttons that other homepage scripts render later work too.
-    // [data-open-project] opens a page (plus data-open-anchor for a chapter: #project/<id>/<anchor>);
-    // [data-close-project] closes it; [data-home-anchor] links close it and scroll home as usual.
-    document.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const opener = target?.closest("[data-open-project]");
-      if (opener) {
-        if (opener.matches("a[href]")) {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-        }
-        openProject(opener.dataset.openProject, true, opener);
-        return;
-      }
-      if (target?.closest("[data-close-project]")) { closeProject(); return; }
-      const homeAnchor = target?.closest("[data-home-anchor]");
-      if (!homeAnchor || !state.target) return;
-      if (homeAnchor.matches("a[href]")) {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        closeProject(false, false); // the link brings its own hash
-        return;
-      }
-      // A button (the header status) has no URL of its own: replace the project URL with its section.
-      closeProject(false, false);
-      writeHistory(true, homeUrl(homeAnchor.dataset.homeAnchor ? `#${homeAnchor.dataset.homeAnchor}` : ""));
-    });
+    $$('[data-open-project]').forEach(button=>button.addEventListener("click",()=>openProject(button.dataset.openProject)));
+    $$('[data-close-project]').forEach(button=>button.addEventListener("click",()=>closeProject()));
+    $$('[data-home-anchor]').forEach(link=>link.addEventListener("click",()=>{if(state.project)closeProject(false,false);}));
     $$('[data-control-anchor]').forEach((link) => link.addEventListener("click", (event) => {
       event.preventDefault();
       document.getElementById(link.dataset.controlAnchor)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -1057,7 +725,7 @@
 
 
 
-    $$('button[data-a3u]').forEach(button=>button.addEventListener("click",()=>setA3UStage(button.dataset.a3u)));
+    $$('[data-a3u]').forEach(button=>button.addEventListener("click",()=>{state.a3u=button.dataset.a3u;renderA3U();}));
     $("#sync-play").addEventListener("click",()=>state.syncPlaying?pauseSync():playSync());
     $("#sync-scrubber").addEventListener("input",event=>{pauseSync();setSyncRatio(Number(event.target.value)/1000);});
     $$('[data-drawry]').forEach(button=>button.addEventListener("click",()=>transitionState($("#drawry-experience"),()=>{state.drawry=button.dataset.drawry;renderDrawry();})));
@@ -1065,7 +733,7 @@
     heroFrame?.addEventListener("pointermove",(event)=>{const bounds=heroFrame.getBoundingClientRect();heroFrame.style.setProperty("--pointer-x",`${((event.clientX-bounds.left)/bounds.width)*100}%`);heroFrame.style.setProperty("--pointer-y",`${((event.clientY-bounds.top)/bounds.height)*100}%`);});
     heroFrame?.addEventListener("pointerleave",()=>{heroFrame.style.setProperty("--pointer-x","50%");heroFrame.style.setProperty("--pointer-y","50%");});
     addEventListener("popstate",routeFromHash);
-    addEventListener("hashchange",()=>{if(location.hash!==routedHash)routeFromHash();});
+    addEventListener("hashchange",routeFromHash);
     addEventListener("resize",()=>{if(innerWidth<=980){$(".work-preview")?.classList.remove("is-visible");pausePreview("work");}});
   }
 
@@ -1100,7 +768,7 @@
       row.addEventListener("keydown", (event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
-        openProject(row.dataset.openProject, true, row);
+        openProject(row.dataset.openProject);
       });
     });
   }
@@ -1143,6 +811,18 @@
     if (!state.project && !reduceMotion) $("#hero-media")?.style.setProperty("--hero-shift", `${clamp(top / innerHeight,0,1) * 16}px`);
   }
 
+  function animate(time) {
+    if (previewMotion.enabled) {
+      previewMotion.x=lerp(previewMotion.x,previewMotion.tx,.14);previewMotion.y=lerp(previewMotion.y,previewMotion.ty,.14);
+      const preview=$(".work-preview");preview?.style.setProperty("--preview-x",`${previewMotion.x}px`);preview?.style.setProperty("--preview-y",`${previewMotion.y}px`);
+    }
+    if (cursorMotion.enabled) {
+      cursorMotion.x=lerp(cursorMotion.x,cursorMotion.tx,.2);cursorMotion.y=lerp(cursorMotion.y,cursorMotion.ty,.2);
+      const cursor=$("#cursor");if(cursor){cursor.style.left=`${cursorMotion.x}px`;cursor.style.top=`${cursorMotion.y}px`;}
+    }
+    requestAnimationFrame(animate);
+  }
+
   applyCopy();
   setupInteractions();
   setupOpening();
@@ -1150,6 +830,7 @@
   setupProjectEntries();
   setupWorkPreviews();
   setupScrollReveals();
+  setPreview("egocentric");
 
   renderA3U();
   setHumanoidTrack(state.humanoidTrack, false);
@@ -1161,7 +842,6 @@
   $("#project-view").addEventListener("scroll",onScroll,{passive:true});
   addEventListener("scroll",onScroll,{passive:true});
   onScroll();
-  // Homepage clips, the hero included, are started by home-v16-media.js (one controller);
-  // #hero-play keeps its manual toggle through bindVideoControl.
-  requestAnimationFrame(() => { booted = true; });
+  if (!state.project) playQuiet($("#hero-video"));
+  requestAnimationFrame(animate);
 })();

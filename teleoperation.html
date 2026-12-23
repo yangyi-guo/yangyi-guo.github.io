@@ -10,14 +10,6 @@
   <meta property="og:url" content="https://yangyi-guo.github.io/teleoperation.html">
   <meta property="og:title" content="Yangyi Guo | Robot Teleoperation and Motion Control">
   <meta property="og:description" content="Yangyi Guo (郭阳溢, Gabric) on robot teleoperation, spline motion, FR3 ServoJ control, force feedback and FAIRINO compliance experiments.">
-  <meta property="og:image" content="https://yangyi-guo.github.io/assets/media/og-card.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yangyi Guo · 郭阳溢 — robotics, humanoids, teleoperation and human-motion data, beside a MuJoCo render of the OmniEgo wearable capture rig">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://yangyi-guo.github.io/assets/media/og-card.jpg">
-  <meta name="twitter:image:alt" content="Yangyi Guo · 郭阳溢 — robotics, humanoids, teleoperation and human-motion data, beside a MuJoCo render of the OmniEgo wearable capture rig">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,7 +41,7 @@
         <div>
           <p class="kicker">Selected work / 2025—2026</p>
           <h1>Robot teleoperation and motion control<span>Yangyi Guo · 郭阳溢 · Gabric</span></h1>
-          <p class="lede">I built control paths that could be inspected on real hardware, from spline interpolation and ServoCart streaming to FAIRINO FR3 leader–follower teleoperation. I assisted a colleague with force-interaction experiments.</p>
+          <p class="lede">I build control paths that can be inspected on real hardware, from spline interpolation and ServoCart streaming to FR3 leader-follower teleoperation and force interaction.</p>
           <div class="hero-links">
             <a href="about.html">About Yangyi Guo ↗</a>
             <a href="resume.html#experience-robot-arms">Resume entry ↗</a>
@@ -64,7 +56,7 @@
       <section class="content-section" aria-labelledby="profile-title">
         <header>
           <h2 id="profile-title">Technical profile</h2>
-          <p>I reused the spline-motion SDK’s interpolation methods to turn leader-arm input into commands for the FR3. Comparing the commanded and measured joint positions let me check how closely the follower tracked the motion.</p>
+          <p>I reused the spline SDK’s interpolation methods to turn leader-arm input into commands for the FR3. Comparing the commanded and measured joint positions let me check how closely the follower tracked the motion.</p>
         </header>
         <dl class="facts">
           <div><dt>Control API</dt><dd>ServoCart / ServoJ</dd></div>
@@ -75,15 +67,15 @@
       <section class="content-section" aria-labelledby="details-title">
         <header>
           <h2 id="details-title">Control work</h2>
-          <p>The implementation kept input, interpolation, command streaming and measured response visible enough to debug.</p>
+          <p>The implementation keeps input, interpolation, command streaming and measured response visible enough to debug.</p>
         </header>
         <div class="content-grid">
           <article>
-            <h3>Spline-motion SDK</h3>
-            <p>Built quintic position interpolation, Rodrigues orientation interpolation, corner blending and ServoCart streaming. IK pre-checks and queue throttling deal with the pauses caused by path transitions and late-arriving targets.</p>
+            <h3>Spline motion SDK</h3>
+            <p>Built quintic position interpolation, Rodrigues orientation interpolation, corner blending and ServoCart streaming. IK pre-checks and queue throttling handle path transitions and late targets.</p>
           </article>
           <article>
-            <h3>FR3 leader–follower teleoperation</h3>
+            <h3>FR3 leader-follower teleoperation</h3>
             <p>Sampling runs alongside a 125 Hz control loop. New targets replace the pending pose, while filtering and interpolation continue from the current motion state.</p>
           </article>
           <article>
@@ -92,7 +84,7 @@
           </article>
           <article>
             <h3>Force and compliance</h3>
-            <p>Assisted a colleague with gravity-compensation and contact-torque feedback experiments. I built a configurable FAIRINO impedance/admittance runner with parameter checks and shutdown handling, then ran impedance and admittance experiments on the real arm.</p>
+            <p>Worked on gravity compensation, contact-torque feedback and a FAIRINO impedance/admittance runner with parameter checks, shutdown handling and hardware validation.</p>
           </article>
         </div>
       </section>

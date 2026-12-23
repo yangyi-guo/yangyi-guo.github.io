@@ -115,7 +115,7 @@
       cornerGap: 'Minimum distance to P3',
       comparisonCopy: 'At these 90° corners, equal values give similar paths. Neighboring corners also limit larger values.',
       pathCopy: 'I built one planning interface for position, orientation and corner blending. Fillet / Zone reshapes each corner before speed-constrained quintic planning. IK and joint-continuity checks then screen the path before I stream ServoCart targets every 4 ms.',
-      filletCopy: 'The radius sets how broadly the path turns. I check adjacent fillets for overlap so each corner keeps its clearance.',
+      filletCopy: 'The radius sets how broadly the path turns. I check adjacent fillets for overlap so smoothing one corner does not compromise the next.',
       zoneCopy: 'The blend distance sets how early the path leaves each segment. My planner reduces overlapping zones to keep neighboring corners compatible.',
       source: 'Paths from my SDK planner, using the same set of example waypoints.',
       targetCount: 'Targets', interval: 'Command period', distance: 'Path length', speed: 'Path speed', phase: 'Normalized time',
@@ -123,7 +123,7 @@
       queueCopy: 'I wanted smooth paths to stay smooth on the real arm. My sender prefills a short queue, then refills and throttles it using watermarks, covering brief delivery gaps without building a stale backlog.',
       queueDetail: 'I start with 6 targets, set low/high watermarks at 5/8 and reserve 2 slots. The sender refills in bursts, pausing when the sampled queue exceeds 6 to balance continuous motion with fresh commands.',
       queueLimit: 'A short queue absorbs brief gaps. If targets keep arriving more slowly than the 4 ms consumption period, it will still run empty.',
-      timingNote: 'Buffer-depth illustration: the same assumed 8 ms transport and 12 ms disturbance for 1, 6 and 14 targets. Waiting for a full initial buffer is illustrative, with controller measurements pending. The SDK uses sender-side refill and throttling; its 8 ms parameter is the polling interval.',
+      timingNote: 'Buffer-depth illustration: the same assumed 8 ms transport and 12 ms disturbance for 1, 6 and 14 targets. Waiting for a full initial buffer is illustrative, not measured controller behavior. The SDK instead uses sender-side refill and throttling; its 8 ms parameter is the polling interval.',
       supply: 'Sustained arrival period', queueLabels: ['1-target buffer', '6-target buffer', '14-target buffer'],
       queueDetails: ['Buffer depth · illustration', 'Buffer depth · illustration', 'Buffer depth · illustration'],
       statuses: { prefill: 'BUILDING BUFFER', wait: 'WAITING', moving: 'EXECUTING' },
@@ -201,7 +201,7 @@
         </aside>
       </div>
       <figure class="pm-field">
-        <video data-src="assets/media/servo-spline-puma-factory.mp4" poster="assets/media/servo-spline-puma-factory-poster.jpg" playsinline preload="none" aria-label="${t.fieldSource}"></video>
+        <video data-src="assets/media/servo-spline-puma-factory.mp4" poster="assets/media/servo-spline-puma-factory-poster.jpg" controls playsinline preload="none" aria-label="${t.fieldSource}"></video>
         <figcaption><p class="pm-eyebrow">${t.fieldLabel}</p><h3>${t.fieldTitle}</h3><p>${t.fieldCopy}</p><span class="pm-field-note">${t.fieldSource}</span></figcaption>
       </figure>`;
     if (previousVideo) {
