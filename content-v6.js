@@ -97,7 +97,7 @@
         { title: "机械臂与力控制", copy: "在中科慧灵实习时，我开发样条运动 SDK、搭建主从遥操作，协助同事完成力反馈实验，并搭建阻抗 / 导纳实验的运行入口，在真机上运行了阻抗与导纳实验。真机上的停顿、抖动和接触响应，让我开始把控制周期、滤波、坐标变换、动力学补偿和安全保护放在一起考虑。" },
         { title: "Whole‑body VLA 与 Humanoid", copy: "参与 Whole‑body VLA / WAM 的数据工作时，我实现 PICO、SMPL 与 RGB 同步，整理 HDF5 数据和动作映射，并检查回放质量。在 EgoHumanoid 与 MimicLite 中继续处理五指手模型、G1 部署和 A3U 适配，逐步接触人体数据到机器人动作的完整过程。" },
         { title: "OmniEgo 第一视角多模态采集", copy: "来到 NUS 后，我负责 OmniEgo 可穿戴采集系统的系统集成，把头部与腕部深度相机、Vive Tracker、Quest、数据手套、肌电、16 麦阵列和压力传感接进同一次采集。设备变多后，我重点处理统一时钟、断线续录和四小时供电。" },
-        { title: "宁波东方理工科研实习", copy: "2026 年 11 月至今，我在宁波东方理工大学朱文韬老师课题组开展科研实习。论文准备中，具体内容待公开后补充。" },
+        { title: "宁波东方理工科研实习", copy: "2026 年 11 月至今，我在宁波东方理工大学朱文韬老师课题组做科研实习，方向是 Robot Use Agent：由大模型智能体驱动机器人完成操作任务。目前在 8 项仿真操作任务上评测不同的 agent harness 架构，比较成功率、Token 消耗和耗时。" },
       ],
     },
     academic: {
@@ -214,11 +214,11 @@
             "period": "2026.11–至今",
             "nowLabel": "至今",
             "present": "至今",
-            "metric": "2026.11–至今 · 论文准备中",
+            "metric": "2026.11–至今 · Robot Use Agent",
             "place": "东方理工",
-            "value": "论文准备中",
+            "value": "8 项任务 × 10 次评测",
             "label": "",
-            "toc": "论文准备中",
+            "toc": "Robot Use Agent",
             "kind": "进行中",
             "note": ""
           }
@@ -417,7 +417,7 @@
           "manipulation": "在项目页里自己拖动半径"
         },
         "role": {
-          "egocentric": "我负责系统集成：设备接入、时间同步与记录，并参与制定 V1.2 的统一时间基准、容错录制和供电方案。"
+          "egocentric": "我负责系统集成与硬件架构设计：设备接入、时间同步与记录，以及统一时间基准、容错录制和供电方案。"
         },
         "factNotes": {
           "egocentric": [
@@ -853,7 +853,7 @@
         { title: "Robot arms and force", copy: "At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FAIRINO FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner, then ran impedance and admittance experiments on the real arm. I tested timing, filtering, coordinate transforms and dynamics compensation on hardware." },
         { title: "Whole‑body data and humanoids", copy: "For Whole-body VLA / WAM, I implemented PICO, SMPL and RGB synchronization, organized HDF5 data and checked motion replay. EgoHumanoid and MimicLite took me further into five-finger models, G1 deployment and A3U adaptation." },
         { title: "OmniEgo: egocentric multimodal capture", copy: "At NUS, I handled system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing. With that many devices, the hard part moved from getting each one to record to keeping every stream on one clock, recovering from dropouts and powering a four-hour session." },
-        { title: "Research at EIT Ningbo", copy: "Since November 2026, I have been a research intern in Prof. Wentao Zhu's group at EIT Ningbo. Paper in preparation. Details will be added when it is public." },
+        { title: "Research at EIT Ningbo", copy: "Since November 2026, I have been a research intern in Prof. Wentao Zhu's group at EIT Ningbo, working on robot-use agents: LLM agents that operate robots. I evaluate agent-harness designs on 8 simulated manipulation tasks and compare success rate, token use and run time." },
       ],
     },
     academic: {
@@ -970,11 +970,11 @@
             "period": "2026.11–present",
             "nowLabel": "NOW",
             "present": "present",
-            "metric": "2026.11–present · Paper in preparation",
+            "metric": "2026.11–present · Robot-use agents",
             "place": "EIT Ningbo",
-            "value": "Paper in preparation",
+            "value": "8 tasks × 10 trials",
             "label": "",
-            "toc": "Paper in preparation",
+            "toc": "Robot-use agents",
             "kind": "ongoing",
             "note": ""
           }
@@ -1173,7 +1173,7 @@
           "manipulation": "Drag the radius yourself in the project"
         },
         "role": {
-          "egocentric": "I handled system integration: device bring-up, time sync and recording, and helped plan V1.2's shared time base, fault-tolerant recording and power budget."
+          "egocentric": "I handled system integration and designed the hardware architecture: device bring-up, time sync and recording, plus the shared time base, fault-tolerant recording and power budget."
         },
         "factNotes": {
           "egocentric": [
