@@ -375,7 +375,7 @@
   }
 
   // ---------- Project pages: #project/<id> and #project/<id>/<chapter> ----------
-  const PROJECT_ROUTE = /^#project\/(rp0|egocentric|humanoid|manipulation|drawry)(?:\/([a-z0-9-]+))?$/;
+  const PROJECT_ROUTE = /^#project\/(rp0|egocentric|humanoid|manipulation|drawry|undergrad|tower)(?:\/([a-z0-9-]+))?$/;
   const ANCHOR_OFFSET = 80; // clears the fixed header when a chapter is opened directly
   let booted = false;       // the first route on load skips the view transition
   let routedHash = location.hash;

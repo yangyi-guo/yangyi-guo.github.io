@@ -89,20 +89,30 @@
     }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="fonts.css">
+  <style>html.project-pending,html.project-pending [data-open-project]{cursor:progress}html.project-pending [aria-busy="true"]{opacity:.62}</style>
+<script>
+/* A project button pressed before the page scripts have loaded is remembered and opened once they are ready. */
+(function(){var d=document,r=d.documentElement,want=null;
+function early(e){var t=e.target&&e.target.closest?e.target.closest("[data-open-project]"):null;if(!t)return;
+want=t;t.setAttribute("aria-busy","true");r.classList.add("project-pending");e.preventDefault();e.stopPropagation();}
+d.addEventListener("click",early,true);
+d.addEventListener("DOMContentLoaded",function(){setTimeout(function(){d.removeEventListener("click",early,true);r.classList.remove("project-pending");
+if(want){want.removeAttribute("aria-busy");want.click();want=null;}},80);});})();
+</script>
+<link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles-v6.css">
   <link rel="stylesheet" href="homepage-v11.css">
   <link rel="stylesheet" href="control-motion.css">
   <link rel="stylesheet" href="control-teleop.css">
   <link rel="stylesheet" href="contact-control.css">
   <link rel="stylesheet" href="media-viewer.css">
-  <link rel="stylesheet" href="home-v16-base.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-overlays.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-path.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-sections.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-themes.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-detail.css?v=20261223n">
-  <link rel="stylesheet" href="home-v16-r14.css?v=20261223n">
+  <link rel="stylesheet" href="home-v16-base.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-overlays.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-path.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-sections.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-themes.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-detail.css?v=20261225b">
+  <link rel="stylesheet" href="home-v16-r14.css?v=20261225b">
 </head>
 <body>
   <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -337,7 +347,7 @@
                   <div class="dp-slate">
                     <div class="dp-text">
                       <h3 id="stop-3-title" data-copy="path.items.2.title">Robot arms and force</h3>
-                      <p class="fact" data-copy="home.path.stops.2.fact">At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner, then ran impedance and admittance experiments on the real arm.</p>
+                      <p class="fact" data-copy="home.path.stops.2.fact">At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FAIRINO FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner, then ran impedance and admittance experiments on the real arm.</p>
                       <blockquote data-copy="home.path.stops.2.quote">Pauses, jitter and contact responses on real hardware taught me to think about control timing, filtering, coordinate transforms, dynamics compensation and safety together.</blockquote>
                     </div>
                     <div class="dp-proof">
@@ -390,7 +400,7 @@
                   <div class="dp-slate">
                     <div class="dp-text">
                       <h3 id="stop-5-title" data-copy="path.items.4.title">OmniEgo: egocentric multimodal capture</h3>
-                      <p class="fact" data-copy="home.path.stops.4.fact">At NUS, I led system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing.</p>
+                      <p class="fact" data-copy="home.path.stops.4.fact">At NUS, I handled system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing.</p>
                       <blockquote data-copy="home.path.stops.4.quote">With that many devices, the hard part moved from getting each one to record to keeping every stream on one clock, recovering from dropouts and powering a four-hour session.</blockquote>
                     </div>
                     <div class="dp-proof">
@@ -490,7 +500,7 @@
             <div class="fc-foot">
               <div class="fc-text">
                 <p class="feature-copy" data-copy="projects.egoCopy">Six sensing layers on one body.</p>
-                <p class="fc-role"><b data-copy="snapshot.role">My role</b><span data-copy="home.projects.role.egocentric">I led system integration: device bring-up, time sync and recording, and helped plan V1.2's shared time base, fault-tolerant recording and power budget.</span></p>
+                <p class="fc-role"><b data-copy="snapshot.role">My role</b><span data-copy="home.projects.role.egocentric">I handled system integration: device bring-up, time sync and recording, and helped plan V1.2's shared time base, fault-tolerant recording and power budget.</span></p>
               </div>
               <div class="fc-side">
                 <dl class="fc-facts"><div><dt>6</dt><dd data-copy="home.projects.facts.egocentric.0">sensing layers on one body, from vision to touch</dd></div><div><dt>16</dt><dd data-copy="home.projects.facts.egocentric.1">MEMS mics in the head-mounted ring array</dd></div><div><dt>4 h</dt><dd data-copy="home.projects.facts.egocentric.2">designed for one continuous 4-hour recording session</dd></div></dl>
@@ -514,7 +524,7 @@
             </div>
             <div class="fc-foot">
               <div class="fc-text">
-                <p class="feature-copy" data-copy="projects.humanoidCopy">I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it on G1 with a Fourier five-finger hand to check frames and joint mapping. I reproduced the open-source G1 deployment chain with sim2sim, onboard Orin inference and a ZMQ bridge. I then moved the chain to 31-DoF A3U, adapted URDF / MJCF and the position-control interface, retargeted motion with HHTools and trained a PPO motion-tracking policy for hardware. Standing and complex motions were still being tuned when I left.</p>
+                <p class="feature-copy" data-copy="projects.humanoidCopy">I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it in MuJoCo on a G1 model with a Fourier five-finger hand to check frames and joint mapping. I reproduced the open-source G1 deployment chain with sim2sim, onboard Orin inference and a ZMQ bridge. I then moved the chain to 31-DoF A3U, adapted URDF / MJCF and the position-control interface, retargeted motion with HHTools and trained a PPO motion-tracking policy for hardware. Standing and complex motions were still being tuned when I left.</p>
                 <p class="fc-role"><b data-copy="snapshot.role">My role</b><span data-copy="snapshot.humanoid.role">Data synchronization and replay, G1 deployment reproduction, and A3U model and interface adaptation.</span></p>
               </div>
               <div class="fc-side">
@@ -556,7 +566,7 @@
             <div class="fc-foot">
               <div class="fc-text">
                 <p class="feature-copy" data-copy="projects.manipulationCopy">I independently built a spline-motion SDK: quintic position interpolation, Rodrigues orientation interpolation, Fillet / Zone corner blending, and ServoCart targets streamed every 4 ms. It was used on a PUMA footwear line in Putian. I then reused the interpolation for FAIRINO FR3 leader–follower teleoperation, adding input filtering and look-ahead compensation to cut joint-tracking error, and assisted a colleague with 2-DoF force-feedback experiments.</p>
-                <p class="fc-role"><b data-copy="snapshot.role">My role</b><span data-copy="snapshot.manipulation.role">Built the spline-motion SDK independently; set up FR3 leader–follower teleoperation.</span></p>
+                <p class="fc-role"><b data-copy="snapshot.role">My role</b><span data-copy="snapshot.manipulation.role">Built the spline-motion SDK independently; set up FAIRINO FR3 leader–follower teleoperation.</span></p>
               </div>
               <div class="fc-side">
                 <dl class="fc-facts"><div><dt>4 ms</dt><dd data-copy="home.projects.facts.manipulation.0">one ServoCart target every 4 ms</dd></div><div><dt>125 Hz</dt><dd data-copy="home.projects.facts.manipulation.1">FAIRINO FR3 leader–follower teleoperation loop</dd></div><div><dt>5.95° → 1.30°</dt><dd data-copy="home.projects.facts.manipulation.2">joint-tracking RMSE, controlled comparison</dd></div></dl>
@@ -598,9 +608,9 @@
             <h2 class="h-sec" id="news-title" data-copy="news.title">News</h2>
           </header>
           <ol class="log-list">
-            <li><time datetime="2026-12-05">2026.12</time><span class="log-tag" data-copy="home.news.types.event">Event</span><p><a href="#project/rp0" data-open-project="rp0" data-copy="news.rp0">I trained and deployed its motion-tracking policy (Nailong belly-laugh).</a> <a class="log-secondary" href="https://weixin.qq.com/sph/AejxJTKFR7" target="_blank" rel="noopener" data-copy="news.rp0Interview">Interview (Chinese, WeChat Channels) ↗</a></p></li>
+            <li><time datetime="2026-12-05">2026.12</time><span class="log-tag" data-copy="home.news.types.event">Event</span><p><a href="#project/rp0" data-open-project="rp0" data-copy="news.rp0">At DDC 2026 our team assembled RPO, an open-source humanoid, from parts in 36 hours. I trained and deployed its motion-tracking policy, a Nailong belly laugh.</a> <a class="log-secondary" href="https://weixin.qq.com/sph/AejxJTKFR7" target="_blank" rel="noopener" data-copy="news.rp0Interview">Interview (Chinese, WeChat Channels) ↗</a></p></li>
             <li><time datetime="2026-11">2026.11</time><span class="log-tag log-tag--now" data-copy="home.news.types.now">NOW</span><p data-copy-html="news.items.0">2026.11–present, I have been a research intern in <a href="https://wentao.live/" target="_blank" rel="noopener noreferrer">Prof. Wentao Zhu's group</a> at Eastern Institute of Technology, Ningbo.</p></li>
-            <li><time datetime="2026-10">2026.10</time><span class="log-tag" data-copy="home.news.types.course">Course project</span><p data-copy-html="news.items.1">NUS EE5062 team project: tactile grasping, transfer and placement with a KUKA arm and a Sharpa hand in MuJoCo, with a 4.16 mm XY placement error in a single-seed run on the reused YCB-can scene; <a href="https://github.com/yangyi-guo/ee5062-kuka-sharpa" target="_blank" rel="noopener noreferrer">code on GitHub</a>.</p></li>
+            <li><time datetime="2026-10">2026.10</time><span class="log-tag" data-copy="home.news.types.course">Course project</span><p data-copy-html="news.items.1">NUS EE5062 Autonomous Systems team project, which I led: tactile grasping, transfer and placement with a KUKA arm and a Sharpa hand in MuJoCo, with a 4.16 mm XY placement error in a single-seed run on the reused YCB-can scene; <a href="https://github.com/yangyi-guo/ee5062-kuka-sharpa" target="_blank" rel="noopener noreferrer">code on GitHub</a>.</p></li>
             <li><time datetime="2026-04">2026.04</time><span class="log-tag" data-copy="home.news.types.honor">Honor</span><p data-copy-html="news.items.4">Named a <a href="https://yt.cau.edu.cn/art/2026/4/20/art_39602_1108417.html" target="_blank" rel="noopener noreferrer">2026 May Fourth Youth Exemplar</a> at China Agricultural University's Yantai Institute.</p></li>
             <li><time datetime="2025">2025</time><span class="log-tag" data-copy="home.news.types.award">Award</span><p data-copy-html="news.items.6">1st Prize, Robotics &amp; Algorithm Competition.</p></li>
           </ol>
@@ -655,7 +665,7 @@
           <button class="project-back" type="button" data-close-project>← <span data-copy="project.back">All projects</span></button>
           <p class="micro" data-copy="ego.kicker">02 / NUS LV Robotics Lab · 2026.08–11</p><h1>OmniEgo</h1>
           <div class="project-lead">
-            <div class="project-lead-copy"><p data-copy="ego.lead">OmniEgo is a wearable rig that records what a person sees, hears, does and feels (first-person RGB-D, hand and body motion, muscle activity, touch and audio) so the streams can be used together for robot learning. The rig combines head RealSense and dual wrist D405 RGB-D, three Vive Trackers and a Quest 3S for pose, data gloves and sEMG, a 16-mic MEMS ring array, and palm pressure with Hall-effect touch. Every timestamp moves onto one host clock, with dropout-tolerant recording and split power designed for 4-hour sessions.</p><p data-copy="ego.leadSecond">I led system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for sessions of four hours or more.</p></div>
+            <div class="project-lead-copy"><p data-copy="ego.lead">OmniEgo is a wearable rig that records what a person sees, hears, does and feels (first-person RGB-D, hand and body motion, muscle activity, touch and audio) so the streams can be used together for robot learning. The rig combines head RealSense and dual wrist D405 RGB-D, three Vive Trackers and a Quest 3S for pose, data gloves and sEMG, a 16-mic MEMS ring array, and palm pressure with Hall-effect touch. Every timestamp moves onto one host clock, with dropout-tolerant recording and split power designed for 4-hour sessions.</p><p data-copy="ego.leadSecond">I handled system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for 4-hour sessions.</p></div>
             <aside class="project-secondary project-secondary--scope" aria-labelledby="ego-secondary-title"><h2 class="micro project-secondary-label" id="ego-secondary-title" data-copy="ego.secondaryLabel">My role</h2><ul><li><span aria-hidden="true">01</span><b data-copy="ego.focusItems.0">Sensor integration</b></li><li><span aria-hidden="true">02</span><b data-copy="ego.focusItems.1">Time synchronization</b></li><li><span aria-hidden="true">03</span><b data-copy="ego.focusItems.2">Recording &amp; QC</b></li><li><span aria-hidden="true">04</span><b data-copy="ego.focusItems.3">Power planning</b></li></ul></aside>
           </div>
           <span class="project-watermark" aria-hidden="true">EGO</span>
@@ -671,7 +681,7 @@
         <header class="project-hero humanoid-hero">
           <button class="project-back" type="button" data-close-project>← <span data-copy="project.back">All projects</span></button><p class="micro" data-copy="humanoid.kicker">03 / Tsinghua AIR &amp; RoboParty Lab · 2026.05–09</p><h1>Humanoid</h1>
           <div class="project-lead">
-          <div class="project-lead-copy"><p data-copy="humanoid.lead">Getting human motion to work on different bodies draws me to humanoids. I built EgoHumanoid's data capture, sync and replay, reproduced open-source MimicLite on G1, and adapted the model, data and interfaces of A3U (A3Ultra) for training and hardware tests. I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it on G1 with a Fourier five-finger hand, then reproduced sim2sim, onboard Orin inference and ZMQ bridge deployment. On A3U I adapted URDF / MJCF, the position-control interface and HHTools retargeting, and trained a PPO motion-tracking policy for hardware.</p></div>
+          <div class="project-lead-copy"><p data-copy="humanoid.lead">Getting human motion to work on different bodies draws me to humanoids. I built EgoHumanoid's data capture, sync and replay, reproduced open-source MimicLite on G1, and adapted the model, data and interfaces of A3U (A3Ultra) for training and hardware tests. I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it in MuJoCo on a G1 model with a Fourier five-finger hand, then reproduced sim2sim, onboard Orin inference and ZMQ bridge deployment. On A3U I adapted URDF / MJCF, the position-control interface and HHTools retargeting, and trained a PPO motion-tracking policy for hardware.</p></div>
             <aside class="project-secondary project-secondary--workstreams" aria-labelledby="humanoid-secondary-title"><h2 class="micro project-secondary-label" id="humanoid-secondary-title" data-copy="humanoid.secondaryLabel">My work</h2><ul><li><button type="button" class="humanoid-track-link is-active" data-humanoid-track="egohumanoid" aria-controls="humanoid-ego-chapter" aria-current="true"><span aria-hidden="true">A</span><span><b>EgoHumanoid</b><small data-copy="humanoid.streamNotes.0">Human data, sync + replay</small></span></button></li><li><button type="button" class="humanoid-track-link" data-humanoid-track="mimiclite" aria-controls="humanoid-mimic-chapter"><span aria-hidden="true">B</span><span><b>MimicLite</b><small data-copy="humanoid.streamNotes.1">Open-source deployment + adaptation</small></span></button></li></ul></aside>
           </div><span class="project-watermark" aria-hidden="true">HUM</span>
         </header>
@@ -680,7 +690,7 @@
           <header class="chapter-heading humanoid-chapter-heading"><div><p class="micro">A / HUMAN DATA + REPLAY</p><h2><strong>EgoHumanoid</strong><span data-copy-html="humanoid.egoTitle">Synchronization and robot replay</span></h2></div><p data-copy="humanoid.egoIntro">I aligned RGB and SMPL through resampling, interpolation and dropped-frame handling, connecting HDF5 / SVO2 records with G1 replay. I replaced the old three-finger hand with a Fourier five-finger model and used synchronized replay to check coordinate frames, joint mappings and pose jumps.</p></header>
           <div class="sync-player" id="sync-player">
             <nav class="sync-focus-nav" aria-label="Synchronized view focus"><button type="button" data-sync-focus="all" aria-pressed="true" data-copy="humanoid.sync.all">ALL THREE</button><button type="button" data-sync-focus="zed" aria-pressed="false" data-copy="humanoid.sync.zed">ZED MINI</button><button type="button" data-sync-focus="pose" aria-pressed="false" data-copy="humanoid.sync.pose">HUMAN POSE</button><button type="button" data-sync-focus="g1" aria-pressed="false" data-copy="humanoid.sync.g1">G1 + HAND</button></nav>
-            <div class="sync-grid" data-sync-focus="all"><figure data-sync-panel="zed"><video id="sync-zed" data-src="assets/media/egohumanoid-zed-view.mp4" poster="assets/media/egohumanoid-zed-view-poster.jpg" muted playsinline preload="none"></video><figcaption><b>01</b><span data-copy="humanoid.sync.zed">ZED MINI VIEW</span><button type="button" data-sync-focus="zed" aria-label="Focus ZED Mini view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure><figure data-sync-panel="pose"><video id="sync-pose" data-src="assets/media/egohumanoid-human-pose.mp4" poster="assets/media/egohumanoid-human-pose-poster.jpg" muted playsinline preload="none"></video><figcaption><b>02</b><span data-copy="humanoid.sync.pose">HUMAN POSE</span><button type="button" data-sync-focus="pose" aria-label="Focus human pose view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure><figure data-sync-panel="g1"><video id="sync-g1" data-src="assets/media/egohumanoid-g1-fourier.mp4" poster="assets/media/egohumanoid-g1-fourier-poster.jpg" muted playsinline preload="none"></video><figcaption><b>03</b><span data-copy="humanoid.sync.g1">G1 + FOURIER HAND</span><button type="button" data-sync-focus="g1" aria-label="Focus G1 replay view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure></div>
+            <div class="sync-grid" data-sync-focus="all"><figure data-sync-panel="zed"><video id="sync-zed" data-src="assets/media/egohumanoid-zed-view.mp4" data-poster="assets/media/egohumanoid-zed-view-poster.jpg" muted playsinline preload="none"></video><figcaption><b>01</b><span data-copy="humanoid.sync.zed">ZED MINI VIEW</span><button type="button" data-sync-focus="zed" aria-label="Focus ZED Mini view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure><figure data-sync-panel="pose"><video id="sync-pose" data-src="assets/media/egohumanoid-human-pose.mp4" data-poster="assets/media/egohumanoid-human-pose-poster.jpg" muted playsinline preload="none"></video><figcaption><b>02</b><span data-copy="humanoid.sync.pose">HUMAN POSE</span><button type="button" data-sync-focus="pose" aria-label="Focus human pose view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure><figure data-sync-panel="g1"><video id="sync-g1" data-src="assets/media/egohumanoid-g1-fourier.mp4" data-poster="assets/media/egohumanoid-g1-fourier-poster.jpg" muted playsinline preload="none"></video><figcaption><b>03</b><span data-copy="humanoid.sync.g1">G1 + FOURIER HAND</span><button type="button" data-sync-focus="g1" aria-label="Focus G1 replay view" data-copy="humanoid.sync.focus">FOCUS</button></figcaption></figure></div>
             <div class="sync-controls"><button id="sync-play" type="button" aria-label="Play synchronized videos">▶</button><input id="sync-scrubber" type="range" min="0" max="1000" value="0" aria-label="Shared video timeline"><output id="sync-time">00:00 / 00:00</output><output id="sync-status" class="sync-status" aria-live="polite">READY</output></div>
             <div class="sync-chain"><span data-copy="humanoid.sync.chain.0">PICO + ZED MINI</span><i></i><span data-copy="humanoid.sync.chain.1">HUMAN POSE</span><i></i><span data-copy="humanoid.sync.chain.2">RETARGETING</span><i></i><span data-copy="humanoid.sync.chain.3">G1 + FOURIER</span></div>
           </div>
@@ -693,7 +703,7 @@
             <section class="g1-record" data-a3u-stage-card="deployment">
               <header><span>01 / UNITREE G1</span><b data-copy="humanoid.g1SummaryLabel">G1</b></header>
               <figure class="g1-proof g1-proof--video">
-                <video id="mimiclite-g1-video" data-src="assets/media/mimiclite-g1-throw-rubbish.mp4" poster="assets/media/mimiclite-g1-throw-rubbish-poster.jpg" aria-label="MimicLite G1 real-hardware rubbish-disposal task with Yangyi Guo on camera" muted loop playsinline preload="none"></video>
+                <video id="mimiclite-g1-video" data-src="assets/media/mimiclite-g1-throw-rubbish.mp4" data-poster="assets/media/mimiclite-g1-throw-rubbish-poster.jpg" aria-label="MimicLite G1 real-hardware rubbish-disposal task with Yangyi Guo on camera" muted loop playsinline preload="none"></video>
                 <figcaption><span data-copy="humanoid.g1MediaLabel">MIMICLITE · UNITREE G1</span><b data-copy="humanoid.g1MediaCaption">REAL-HARDWARE TASK · RUBBISH DISPOSAL</b><small data-copy="humanoid.g1OnCamera">ON CAMERA: YANGYI GUO</small></figcaption>
                 <button class="g1-proof-play" id="mimiclite-g1-play" type="button" aria-label="Play G1 hardware video" data-cursor="PLAY">▶</button>
               </figure>
@@ -721,9 +731,9 @@
                       <div class="a3u-flow-visual" id="a3u-flow-visual" data-visual-kind="deployment" aria-label="G1 deployment flow">
                         <span>PC SIM2SIM</span><i aria-hidden="true">→</i><span>ORIN INFERENCE</span><i aria-hidden="true">→</i><span>INLINE / ZMQ</span><i aria-hidden="true">→</i><span>REAL G1</span>
                       </div>
-                      <video id="a3u-video" data-src="assets/media/mimiclite-g1-deployment.mp4" poster="assets/media/mimiclite-g1-deployment-poster.jpg" aria-label="G1 real-hardware motion replay used to validate the MimicLite deployment path" muted loop playsinline preload="none"></video>
-                      <a class="a3u-image-link" id="a3u-image-link" href="assets/media/mimiclite-a3u-mujoco.png" target="_blank" rel="noopener" aria-label="Open full-size evidence image" title="Open full-size evidence image" hidden><img id="a3u-image" src="assets/media/mimiclite-a3u-mujoco.png" alt="A3U model preview in MuJoCo"><span aria-hidden="true">↗</span></a>
-                      <a class="a3u-secondary-evidence" id="a3u-secondary-evidence" href="#" target="_blank" rel="noopener" hidden><img id="a3u-secondary-image" src="" alt=""><span id="a3u-secondary-label"></span></a>
+                      <video id="a3u-video" data-src="assets/media/mimiclite-g1-deployment.mp4" data-poster="assets/media/mimiclite-g1-deployment-poster.jpg" aria-label="G1 real-hardware motion replay used to validate the MimicLite deployment path" muted loop playsinline preload="none"></video>
+                      <a class="a3u-image-link" id="a3u-image-link" href="assets/media/mimiclite-a3u-mujoco.png" target="_blank" rel="noopener" aria-label="Open full-size evidence image" title="Open full-size evidence image" hidden><img loading="lazy" decoding="async" id="a3u-image" src="assets/media/mimiclite-a3u-mujoco.png" alt="A3U model preview in MuJoCo"><span aria-hidden="true">↗</span></a>
+                      <a class="a3u-secondary-evidence" id="a3u-secondary-evidence" href="#" target="_blank" rel="noopener" hidden><img loading="lazy" decoding="async" id="a3u-secondary-image" src="" alt=""><span id="a3u-secondary-label"></span></a>
                       <button class="a3u-play" id="a3u-play" type="button" aria-label="Play G1 real-hardware deployment validation" data-cursor="PLAY">▶</button>
                       <span class="a3u-media-badge" id="a3u-media-badge" hidden>REAL HARDWARE · PICO TELEOP</span>
                     </div>
@@ -733,10 +743,10 @@
                 <figure class="h16-retarget-clips a3u-retarget-clips" aria-labelledby="a3u-retarget-clips-caption">
                   <div class="h16-retarget-pair">
                     <figure class="h16-retarget-clip">
-                      <div class="h16-retarget-media"><video data-autoplay="project" data-src="assets/media/mimiclite-a3u-policy-sim-preview.mp4" poster="assets/media/mimiclite-a3u-policy-sim-preview-poster.jpg" muted loop playsinline preload="none" aria-label="A3U policy response in simulation"></video><span class="h16-retarget-chip" data-copy="home.projects.fig.retarget.simChip">SIM · A3U policy</span></div>
+                      <div class="h16-retarget-media"><video data-autoplay="project" data-src="assets/media/mimiclite-a3u-policy-sim-preview.mp4" data-poster="assets/media/mimiclite-a3u-policy-sim-preview-poster.jpg" muted loop playsinline preload="none" aria-label="A3U policy response in simulation"></video><span class="h16-retarget-chip" data-copy="home.projects.fig.retarget.simChip">SIM · A3U policy</span></div>
                     </figure>
                     <figure class="h16-retarget-clip">
-                      <div class="h16-retarget-media"><video data-autoplay="project" data-src="assets/media/mimiclite-a3u-pico-teleop-hardware-preview.mp4" poster="assets/media/mimiclite-a3u-pico-teleop-hardware-preview-poster.jpg" muted loop playsinline preload="none" aria-label="A3U motion on real hardware"></video><span class="h16-retarget-chip" data-copy="home.projects.fig.retarget.realChip">REAL · A3U hardware</span></div>
+                      <div class="h16-retarget-media"><video data-autoplay="project" data-src="assets/media/mimiclite-a3u-pico-teleop-hardware-preview.mp4" data-poster="assets/media/mimiclite-a3u-pico-teleop-hardware-preview-poster.jpg" muted loop playsinline preload="none" aria-label="A3U motion on real hardware"></video><span class="h16-retarget-chip" data-copy="home.projects.fig.retarget.realChip">REAL · A3U hardware</span></div>
                     </figure>
                   </div>
                   <figcaption id="a3u-retarget-clips-caption" data-copy="home.projects.fig.retarget.caption">The same A3U tracking pipeline, in sim on the left and on hardware on the right.</figcaption>
@@ -756,7 +766,7 @@
             <aside class="project-secondary project-secondary--profile" aria-labelledby="manipulation-secondary-title"><h2 class="micro project-secondary-label" id="manipulation-secondary-title" data-copy="manipulation.secondaryLabel">Technical profile</h2><dl><div><dt data-copy="manipulation.profileLabels.api">Control API</dt><dd>ServoCart / ServoJ</dd></div><div><dt data-copy="manipulation.profileLabels.rate">FR3 ServoJ loop</dt><dd>125 Hz</dd></div><div><dt data-copy="manipulation.profileLabels.environment">Environment</dt><dd data-copy="manipulation.profileValues.environment">Real hardware</dd></div></dl></aside>
           </div><span class="project-watermark" aria-hidden="true">CTL</span>
         </header>
-        <dl class="project-snapshot" aria-label="Project summary"><div><dt data-copy="snapshot.role">My role</dt><dd data-copy="snapshot.manipulation.role">Independently built the spline-motion SDK; set up FR3 leader–follower teleoperation.</dd></div><div><dt data-copy="snapshot.result">Completed work</dt><dd data-copy="snapshot.manipulation.result">SDK used on a PUMA footwear line in Putian; the follower arm tracked the leader on real hardware.</dd></div><div><dt data-copy="snapshot.status">Status when I left</dt><dd data-copy="snapshot.manipulation.status">Motion control and teleoperation were recorded on real hardware; FAIRINO impedance/admittance experiments ran on the real arm.</dd></div></dl>
+        <dl class="project-snapshot" aria-label="Project summary"><div><dt data-copy="snapshot.role">My role</dt><dd data-copy="snapshot.manipulation.role">Independently built the spline-motion SDK; set up FAIRINO FR3 leader–follower teleoperation.</dd></div><div><dt data-copy="snapshot.result">Completed work</dt><dd data-copy="snapshot.manipulation.result">SDK used on a PUMA footwear line in Putian; the follower arm tracked the leader on real hardware.</dd></div><div><dt data-copy="snapshot.status">Status when I left</dt><dd data-copy="snapshot.manipulation.status">Motion control and teleoperation were recorded on real hardware; FAIRINO impedance/admittance experiments ran on the real arm.</dd></div></dl>
         <nav class="control-chapter-nav" aria-label="Control projects">
           <a href="#motion-chapter" data-control-anchor="motion-chapter"><span>01</span><b data-copy="manipulation.motionTitle">Spline-motion SDK</b></a>
           <a href="#teleop-chapter" data-control-anchor="teleop-chapter"><span>02</span><b data-copy="manipulation.teleopTitle">FR3 leader–follower teleoperation</b></a>
@@ -772,8 +782,8 @@
           <header class="chapter-heading"><div><p class="micro">B / FAIRINO TELEOPERATION</p><h2 data-copy-html="manipulation.teleopTitle">FR3 leader–follower teleoperation</h2></div><p data-copy="manipulation.teleopIntro">To keep implementation effort low, I reused my spline-motion SDK's interpolation methods for FR3 teleoperation. Input is sampled in the background alongside a 125 Hz control loop; each new input updates the pending target, and the controller replans from the current state only when switching conditions are met. I compared raw input, filtered input, commands and actual position to check jitter and tracking error. Combining filtering, online quintic interpolation and look-ahead compensation reduced joint-tracking RMSE from 5.95° to 1.30° in controlled comparisons.</p></header>
           <div class="tele">
             <ol class="ctl-teleop-flow" aria-label="Teleoperation pipeline"><li><span class="ctl-teleop-number">01</span><div><strong data-copy="manipulation.flow.0.title">Background sampling</strong><span data-copy="manipulation.flow.0.detail">Alongside the control loop</span></div></li><li><span class="ctl-teleop-number">02</span><div><strong data-copy="manipulation.flow.1.title">Latest target</strong><span data-copy="manipulation.flow.1.detail">Replace the pending pose</span></div></li><li><span class="ctl-teleop-number">03</span><div><strong data-copy="manipulation.flow.2.title">Filter + interpolate</strong><span data-copy="manipulation.flow.2.detail">Continue the current motion</span></div></li><li><span class="ctl-teleop-number">04</span><div><strong data-copy="manipulation.flow.3.title">FR3 execution</strong><span data-copy="manipulation.flow.3.detail">125 Hz ServoJ</span></div></li></ol>
-            <figure><div class="fr" style="--poster:url(assets/media/arm-servo-control-poster.jpg)"><video data-src="assets/media/arm-servo-control.mp4" poster="assets/media/arm-servo-control-poster.jpg" controls muted loop playsinline preload="none" aria-label="Leader–follower paired-arm recording"></video></div><figcaption data-copy="manipulation.pairCaption">Leader–follower arm recording</figcaption></figure>
-            <figure><div class="fr" style="--poster:url(assets/media/arm-teleop-grasp-poster.jpg)"><video data-src="assets/media/arm-teleop-grasp.mp4" poster="assets/media/arm-teleop-grasp-poster.jpg" controls muted loop playsinline preload="none" aria-label="FR3 hardware grasping"></video></div><figcaption data-copy="manipulation.graspCaption">FR3 hardware grasping</figcaption></figure>
+            <figure><div class="fr" style="--poster:url(assets/media/arm-servo-control-poster.jpg)"><video data-src="assets/media/arm-servo-control.mp4" data-poster="assets/media/arm-servo-control-poster.jpg" controls muted loop playsinline preload="none" aria-label="Leader–follower paired-arm recording"></video></div><figcaption data-copy="manipulation.pairCaption">Leader–follower arm recording</figcaption></figure>
+            <figure><div class="fr" style="--poster:url(assets/media/arm-teleop-grasp-poster.jpg)"><video data-src="assets/media/arm-teleop-grasp.mp4" data-poster="assets/media/arm-teleop-grasp-poster.jpg" controls muted loop playsinline preload="none" aria-label="FR3 hardware grasping"></video></div><figcaption data-copy="manipulation.graspCaption">FR3 hardware grasping</figcaption></figure>
           </div>
           <p class="teleop-recordings-note" data-copy="manipulation.recordingsNote">Two hardware demonstrations; the signal plots below come from a separate recorded run.</p>
         </section>
@@ -806,10 +816,10 @@
           <header class="chapter-heading"><div><p class="micro">ONE DRAWING · FOUR PRODUCT STATES</p><h2 data-copy="drawry.title">From a child's drawing to a story</h2></div><p data-copy="drawry.intro">I designed around the child and parent: upload a drawing, generate a story and return to it later. I defined key screens, each step's inputs and outputs, and how drawings, stories and shared-reading records fit together in the family space.</p></header>
           <div class="drawry-experience" id="drawry-experience" data-drawry-stage="upload">
             <nav class="drawry-steps" aria-label="Drawry product stages"><button type="button" data-drawry="upload"><span>01</span><b data-copy="drawry.steps.upload">Upload</b></button><button type="button" data-drawry="understand"><span>02</span><b data-copy="drawry.steps.understand">Understand</b></button><button type="button" data-drawry="story"><span>03</span><b data-copy="drawry.steps.story">Generate</b></button><button type="button" data-drawry="family"><span>04</span><b data-copy="drawry.steps.family">Family space</b></button></nav>
-            <div class="drawry-stage"><div class="drawry-phone"><div class="phone-notch"></div><div id="drawry-phone-screen" class="drawry-phone-screen"><div class="phone-ui"><div class="appbar"><i>Drawry✎</i><span>···</span></div><div class="phone-card"><img src="assets/media/drawry-source-drawing.jpg" alt="Original child drawing"><h4>Upload a drawing</h4><p>Keep the child's original strokes; check orientation and crop.</p><p class="phone-preview-status">Original drawing</p></div></div></div></div><div id="drawry-desktop" class="drawry-desktop"><figure class="drawry-art main"><img src="assets/media/drawry-source-drawing.jpg" alt="Original child drawing"></figure><figure class="drawry-art secondary"><img src="assets/media/drawry-product-flow.png" alt="Drawry product flow"></figure></div><div class="drawry-copy"><p class="micro" id="drawry-kicker">01 / INPUT</p><h3 id="drawry-stage-title">Original drawing</h3><p id="drawry-stage-copy">Upload or capture the drawing.</p><span id="drawry-stage-output">Original drawing</span></div></div>
+            <div class="drawry-stage"><div class="drawry-phone"><div class="phone-notch"></div><div id="drawry-phone-screen" class="drawry-phone-screen"><div class="phone-ui"><div class="appbar"><i>Drawry✎</i><span>···</span></div><div class="phone-card"><img loading="lazy" decoding="async" src="assets/media/drawry-source-drawing.jpg" alt="Original child drawing"><h4>Upload a drawing</h4><p>Keep the child's original strokes; check orientation and crop.</p><p class="phone-preview-status">Original drawing</p></div></div></div></div><div id="drawry-desktop" class="drawry-desktop"><figure class="drawry-art main"><img loading="lazy" decoding="async" src="assets/media/drawry-source-drawing.jpg" alt="Original child drawing"></figure><figure class="drawry-art secondary"><img loading="lazy" decoding="async" src="assets/media/drawry-product-flow.png" alt="Drawry product flow"></figure></div><div class="drawry-copy"><p class="micro" id="drawry-kicker">01 / INPUT</p><h3 id="drawry-stage-title">Original drawing</h3><p id="drawry-stage-copy">Upload or capture the drawing.</p><span id="drawry-stage-output">Original drawing</span></div></div>
           </div>
         </section>
-        <section class="chapter drawry-contribution"><header><p class="micro">MY CONTRIBUTION</p><h2 data-copy="drawry.contributionTitle">My contribution</h2></header><div class="contribution-grid"><article><span>01</span><h3 data-copy="drawry.contributions.0.title">Product &amp; interaction</h3><p data-copy="drawry.contributions.0.copy">Refined features and interaction logic, turning the family reading experience into key screens and actions.</p></article><article><span>02</span><h3 data-copy="drawry.contributions.1.title">AI workflow &amp; prototype</h3><p data-copy="drawry.contributions.1.copy">Defined inputs and outputs for image understanding, stories and storyboards, and contributed to the MVP prototype design.</p></article><article><span>03</span><h3 data-copy="drawry.contributions.2.title">Validation &amp; demo</h3><p data-copy="drawry.contributions.2.copy">Helped prepare the prototype demonstration and pitch materials, presenting the idea through a complete user flow.</p></article></div><figure><video data-src="assets/media/drawry-prototype-demo.mp4" poster="assets/media/drawry-prototype-poster.png" muted loop playsinline preload="none"></video><figcaption data-copy="drawry.videoCaption">Product prototype demo · muted</figcaption></figure></section>
+        <section class="chapter drawry-contribution"><header><p class="micro">MY CONTRIBUTION</p><h2 data-copy="drawry.contributionTitle">My contribution</h2></header><div class="contribution-grid"><article><span>01</span><h3 data-copy="drawry.contributions.0.title">Product &amp; interaction</h3><p data-copy="drawry.contributions.0.copy">Refined features and interaction logic, turning the family reading experience into key screens and actions.</p></article><article><span>02</span><h3 data-copy="drawry.contributions.1.title">AI workflow &amp; prototype</h3><p data-copy="drawry.contributions.1.copy">Defined inputs and outputs for image understanding, stories and storyboards, and contributed to the MVP prototype design.</p></article><article><span>03</span><h3 data-copy="drawry.contributions.2.title">Validation &amp; demo</h3><p data-copy="drawry.contributions.2.copy">Helped prepare the prototype demonstration and pitch materials, presenting the idea through a complete user flow.</p></article></div><figure><video data-src="assets/media/drawry-prototype-demo.mp4" data-poster="assets/media/drawry-prototype-poster.png" muted loop playsinline preload="none"></video><figcaption data-copy="drawry.videoCaption">Product prototype demo · muted</figcaption></figure></section>
         <button class="next-project" type="button" data-open-project="undergrad"><span data-copy="project.next">Next project</span><b data-copy="undergrad.title">Autonomous transport robot</b><i>↗</i></button>
       </article>
 
@@ -840,17 +850,17 @@
   </main>
 
   <noscript>This portfolio needs JavaScript for its interactive project views.</noscript>
-  <script src="content-v6.js?v=20261223n"></script>
+  <script src="content-v6.js?v=20261225b"></script>
   <script src="control-motion.js"></script>
   <script src="media-viewer.js"></script>
   <script src="script-v6.js"></script>
-  <script src="home-v16-core.js?v=20261223n"></script>
-  <script src="home-v16-media.js?v=20261223n"></script>
+  <script src="home-v16-core.js?v=20261225b"></script>
+  <script src="home-v16-media.js?v=20261225b"></script>
   <script src="home-figures-data.js"></script>
   <script src="home-figures.js"></script>
-  <script src="home-v16-dock.js?v=20261223n"></script>
-  <script src="home-v16-projects10.js?v=20261223n"></script>
-  <script src="home-v16-detail.js?v=20261223n"></script>
-  <script src="home-v16-r14.js?v=20261223n"></script>
+  <script src="home-v16-dock.js?v=20261225b"></script>
+  <script src="home-v16-projects10.js?v=20261225b"></script>
+  <script src="home-v16-detail.js?v=20261225b"></script>
+  <script src="home-v16-r14.js?v=20261225b"></script>
 </body>
 </html>

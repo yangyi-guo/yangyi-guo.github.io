@@ -27,7 +27,6 @@ button { font: inherit; cursor: pointer; }
 .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 600; }
 h1 { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 600; }
 .focus { margin: 12px 0 0; font-weight: 600; font-size: 16px; }
-.aliases { margin: 6px 0 0; color: var(--green); font: 12px/1.45 "IBM Plex Mono", ui-monospace, monospace; }
 .summary { margin: 12px 0 0; color: var(--muted); max-width: 66ch; }
 .availability { margin: 12px 0 0; color: var(--green); font-size: 13px; font-weight: 600; }
 address { align-self: start; padding-top: 29px; display: grid; gap: 6px; font-style: normal; font-size: 13px; }
@@ -43,7 +42,9 @@ p { margin: 5px 0 0; }
 .education-copy { gap: 14px; }
 .achievements { margin: 6px 0 0; padding-left: 17px; }
 .achievements li + li { margin-top: 7px; }
-.award { margin: 0; color: var(--green); font-size: 13px; font-weight: 600; }
+.award-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.award-list li { display: flex; justify-content: space-between; gap: 18px; }
+.award-list time { color: var(--muted); font-size: 12px; }
 article { scroll-margin-top: 24px; }
 article:target { border-left: 3px solid var(--green); padding-left: 13px; }
 .skills { margin: 0; display: grid; gap: 10px; }
@@ -89,11 +90,12 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding: 18px
   .education-copy p { margin-top: 1px; }
   .achievements { margin-top: 4px; padding-left: 13px; }
   .achievements li + li { margin-top: 4px; }
-  .award { font-size: 8pt; }
+  .award-list { gap: 2px; }
+  .award-list time { font-size: 8pt; }
   article { break-inside: avoid; }
   article:target { border: 0; padding: 0; }
   .skills { gap: 6px; }
   .skills div { grid-template-columns: 115px minmax(0, 1fr); gap: 8px; }
   dt { font-size: 8.5pt; }
-  .education, .skills, .additional { break-inside: avoid; }
+  .education, .awards, .skills, .additional { break-inside: avoid; }
 }

@@ -60,14 +60,14 @@
       title: "动态",
       items: [
         "2026.11–至今，在<a href=\"https://wentao.live/\" target=\"_blank\" rel=\"noopener noreferrer\">宁波东方理工大学朱文韬老师课题组</a>开展科研实习。",
-        "NUS EE5062 课程项目（四人协作）：在 MuJoCo 中用 KUKA 机械臂和 Sharpa 灵巧手完成触觉抓取、搬运与放置；在复用的 YCB 罐子场景中，单个种子的放置 XY 误差为 4.16 mm，<a href=\"https://github.com/yangyi-guo/ee5062-kuka-sharpa\" target=\"_blank\" rel=\"noopener noreferrer\">代码公开在 GitHub</a>。",
+        "NUS EE5062 Autonomous Systems 课程项目（四人小组，我任负责人）：在 MuJoCo 中用 KUKA 机械臂和 Sharpa 灵巧手完成触觉抓取、搬运与放置；在复用的 YCB 罐子场景中，单个种子的放置 XY 误差为 4.16 mm，<a href=\"https://github.com/yangyi-guo/ee5062-kuka-sharpa\" target=\"_blank\" rel=\"noopener noreferrer\">代码公开在 GitHub</a>。",
         "加入 NUS LV Robotics Lab（至 2026 年 11 月），负责 OmniEgo 第一视角采集设备的系统集成。",
         "在清华 AIR 与 RoboParty Lab 担任算法工程师，参与 G1 / A3U 人形机器人的动作数据与策略训练。",
         "获评<a href=\"https://yt.cau.edu.cn/art/2026/4/20/art_39602_1108417.html\" target=\"_blank\" rel=\"noopener noreferrer\">中国农业大学烟台研究院 2026 年五四青年标兵</a>。",
         "加入中科慧灵 CASBOT 任机器人算法实习生，搭建的 FR3 主从遥操作在受控对比中将关节跟踪 RMSE 从 5.95° 降至 1.30°。",
         "获机器人与算法竞赛一等奖。",
       ],
-      rp0: "参加 DDC 2026 萝博派对创造营，与团队 36 小时从零组装开源人形机器人 RPO，我负责该策略的训练与真机部署。",
+      rp0: "参加 DDC 2026 萝博派对创造营，与团队 36 小时从零组装开源人形机器人 RPO，我负责动作跟踪策略（奶龙捧腹大笑）的训练与真机部署。",
       rp0Interview: "现场采访（微信视频号，中文）↗",
     },
     projects: {
@@ -79,7 +79,7 @@
 
       open: "查看详情",
       humanoid: "EgoHumanoid · MimicLite · G1 / A3U",
-      humanoidCopy: "EgoHumanoid 将 PICO / SMPL 人体动作与 RGB 重采样到同一时间线，写入 HDF5，再在 G1 和 Fourier 五指手上同步回放，检查坐标系与关节映射。MimicLite 先复现开源 G1 部署链路，包括 sim2sim、Orin 端侧推理和 ZMQ bridge。之后我把链路迁移到 31 自由度 A3U，适配 URDF / MJCF 与位置控制接口，用 HHTools 重定向动作数据，训练 PPO 动作跟踪策略并上真机。离开时站立与复杂动作仍在调整。",
+      humanoidCopy: "EgoHumanoid 将 PICO / SMPL 人体动作与 RGB 重采样到同一时间线，写入 HDF5，再在 MuJoCo 中以 G1 和 Fourier 五指手模型同步回放，检查坐标系与关节映射。MimicLite 先复现开源 G1 部署链路，包括 sim2sim、Orin 端侧推理和 ZMQ bridge。之后我把链路迁移到 31 自由度 A3U，适配 URDF / MJCF 与位置控制接口，用 HHTools 重定向动作数据，训练 PPO 动作跟踪策略并上真机。离开时站立与复杂动作仍在调整。",
       manipulation: "机械臂运动控制、遥操作与力交互",
       manipulationCopy: "独立开发样条运动 SDK：位置用五次多项式插值、姿态用 Rodrigues 插值，转角处以 Fillet / Zone 过渡，按 4 ms 周期流式下发 ServoCart 目标点，已用于莆田 PUMA 鞋厂产线。随后把这套插值用于 FAIRINO FR3 主从遥操作，结合输入滤波与前瞻补偿降低关节跟踪误差，并协助同事完成 2-DoF 力反馈实验。",
       drawry: "AI 亲子故事产品",
@@ -97,7 +97,7 @@
         { title: "机械臂与力控制", copy: "在中科慧灵实习时，我开发样条运动 SDK、搭建主从遥操作，协助同事完成力反馈实验，并搭建阻抗 / 导纳实验的运行入口，在真机上运行了阻抗与导纳实验。真机上的停顿、抖动和接触响应，让我开始把控制周期、滤波、坐标变换、动力学补偿和安全保护放在一起考虑。" },
         { title: "Whole‑body VLA 与 Humanoid", copy: "参与 Whole‑body VLA / WAM 的数据工作时，我实现 PICO、SMPL 与 RGB 同步，整理 HDF5 数据和动作映射，并检查回放质量。在 EgoHumanoid 与 MimicLite 中继续处理五指手模型、G1 部署和 A3U 适配，逐步接触人体数据到机器人动作的完整过程。" },
         { title: "OmniEgo 第一视角多模态采集", copy: "来到 NUS 后，我负责 OmniEgo 可穿戴采集系统的系统集成，把头部与腕部深度相机、Vive Tracker、Quest、数据手套、肌电、16 麦阵列和压力传感接进同一次采集。设备变多后，我重点处理统一时钟、断线续录和四小时供电。" },
-        { title: "宁波东方理工科研实习", copy: "2026 年 11 月至今，我在宁波东方理工大学朱文韬老师课题组开展科研实习。论文准备中，具体内容将在公开后补充。" },
+        { title: "宁波东方理工科研实习", copy: "2026 年 11 月至今，我在宁波东方理工大学朱文韬老师课题组开展科研实习。论文准备中，具体内容待公开后补充。" },
       ],
     },
     academic: {
@@ -489,7 +489,7 @@
     ego: {
       "kicker": "02 / NUS LV Robotics Lab · 2026.08–11",
       "lead": "OmniEgo 是一套可穿戴采集设备，记录一个人看到、听到、做了和感受到的内容：第一视角 RGB-D、手部与身体动作、肌电、触觉和音频，让这些数据能一起用于机器人学习。具体包括头部 RealSense 与双腕 D405 的 RGB-D、3 个 Vive Tracker 与 Quest 3S 的位姿、数据手套与 sEMG、16 路 MEMS 环形麦克风阵列，以及掌心压力与霍尔触觉；各设备时钟通过 t = a·d + b 映射到主机单调时钟，配合断线续录与分路供电，按 4 小时连续采集设计。",
-      "leadSecond": "我负责系统集成：设备接入、统一时间基准与同步验证、容错记录，以及面向 4 小时以上采集的供电规划。",
+      "leadSecond": "我负责系统集成：设备接入、统一时间基准与同步验证、容错记录，以及面向 4 小时采集的供电规划。",
       "secondaryLabel": "我的职责",
       "focusItems": [
         "设备接入",
@@ -588,7 +588,7 @@
       kicker: "03 / 清华 AIR 与 RoboParty Lab · 2026.05–09",
       secondaryLabel: "我的工作",
       streamNotes: ["采集、同步与动作映射", "开源复现与跨机型适配"],
-      lead: "人形机器人上的工作分成 EgoHumanoid 和 MimicLite 两部分。EgoHumanoid 里搭建采集与回放流程，接入五指手模型。MimicLite 基于开源方案复现 G1 部署，随后适配 A3U（A3Ultra）的模型、动作数据和真机接口。具体把 PICO / SMPL 人体动作与 RGB 重采样对齐、写入 HDF5，在 G1 和 Fourier 五指手上同步回放，逐帧核对坐标系与关节映射；再复现 sim2sim、Orin 端侧推理与 ZMQ bridge，适配 URDF / MJCF、位置控制接口和 HHTools，训练 PPO 动作跟踪策略并上真机。",
+      lead: "人形机器人上的工作分成 EgoHumanoid 和 MimicLite 两部分。EgoHumanoid 里搭建采集与回放流程，接入五指手模型。MimicLite 基于开源方案复现 G1 部署，随后适配 A3U（A3Ultra）的模型、动作数据和真机接口。具体把 PICO / SMPL 人体动作与 RGB 重采样对齐、写入 HDF5，在 MuJoCo 中以 G1 和 Fourier 五指手模型同步回放，逐帧核对坐标系与关节映射；再复现 sim2sim、Orin 端侧推理与 ZMQ bridge，适配 URDF / MJCF、位置控制接口和 HHTools，训练 PPO 动作跟踪策略并上真机。",
       egoTitle: "时间同步与机器人回放",
       egoIntro: "我通过重采样、插值和丢帧处理对齐 RGB 与 SMPL 数据，接入 HDF5 / SVO2 记录与 G1 回放。针对手模型不匹配，我将旧三指手替换为 Fourier 五指模型，再通过同步回放检查坐标、关节映射和姿态跳变。",
       facts: [
@@ -816,14 +816,14 @@
       title: "News",
       items: [
         "2026.11–present, I have been a research intern in <a href=\"https://wentao.live/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Wentao Zhu's group</a> at Eastern Institute of Technology, Ningbo.",
-        "NUS EE5062 team project: tactile grasping, transfer and placement with a KUKA arm and a Sharpa hand in MuJoCo, with a 4.16 mm XY placement error in a single-seed run on the reused YCB-can scene; <a href=\"https://github.com/yangyi-guo/ee5062-kuka-sharpa\" target=\"_blank\" rel=\"noopener noreferrer\">code on GitHub</a>.",
-        "Joined NUS LV Robotics Lab (through Nov 2026) to lead system integration for the OmniEgo egocentric capture rig.",
+        "NUS EE5062 Autonomous Systems team project, which I led: tactile grasping, transfer and placement with a KUKA arm and a Sharpa hand in MuJoCo, with a 4.16 mm XY placement error in a single-seed run on the reused YCB-can scene; <a href=\"https://github.com/yangyi-guo/ee5062-kuka-sharpa\" target=\"_blank\" rel=\"noopener noreferrer\">code on GitHub</a>.",
+        "Joined NUS LV Robotics Lab (through Nov 2026) to handle system integration for the OmniEgo egocentric capture rig.",
         "Joined Tsinghua AIR &amp; RoboParty Lab as an algorithm engineer, working on motion data and policies for G1 / A3U humanoids.",
         "Named a <a href=\"https://yt.cau.edu.cn/art/2026/4/20/art_39602_1108417.html\" target=\"_blank\" rel=\"noopener noreferrer\">2026 May Fourth Youth Exemplar</a> at China Agricultural University's Yantai Institute.",
         "Joined CASBOT as a robotics algorithm intern, where my FR3 leader–follower teleoperation cut joint-tracking RMSE from 5.95° to 1.30° in controlled comparisons.",
         "1st Prize, Robotics &amp; Algorithm Competition.",
       ],
-      rp0: "I trained and deployed its motion-tracking policy (Nailong belly-laugh).",
+      rp0: "At DDC 2026 our team assembled RPO, an open-source humanoid, from parts in 36 hours. I trained and deployed its motion-tracking policy, a Nailong belly laugh.",
       rp0Interview: "Interview (Chinese, WeChat Channels) ↗",
     },
       projects: {
@@ -835,7 +835,7 @@
 
       open: "Open project",
       humanoid: "EgoHumanoid · MimicLite · G1 / A3U",
-      humanoidCopy: "I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it on G1 with a Fourier five-finger hand to check frames and joint mapping. I reproduced the open-source G1 deployment chain with sim2sim, onboard Orin inference and a ZMQ bridge. I then moved the chain to 31-DoF A3U, adapted URDF / MJCF and the position-control interface, retargeted motion with HHTools and trained a PPO motion-tracking policy for hardware. Standing and complex motions were still being tuned when I left.",
+      humanoidCopy: "I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it in MuJoCo on a G1 model with a Fourier five-finger hand to check frames and joint mapping. I reproduced the open-source G1 deployment chain with sim2sim, onboard Orin inference and a ZMQ bridge. I then moved the chain to 31-DoF A3U, adapted URDF / MJCF and the position-control interface, retargeted motion with HHTools and trained a PPO motion-tracking policy for hardware. Standing and complex motions were still being tuned when I left.",
       manipulation: "Servo motion · teleoperation · force feedback",
       manipulationCopy: "I independently built a spline-motion SDK: quintic position interpolation, Rodrigues orientation interpolation, Fillet / Zone corner blending, and ServoCart targets streamed every 4 ms. It was used on a PUMA footwear line in Putian. I then reused the interpolation for FAIRINO FR3 leader–follower teleoperation, adding input filtering and look-ahead compensation to cut joint-tracking error, and assisted a colleague with 2-DoF force-feedback experiments.",
       drawry: "An AI story product built from children's drawings",
@@ -850,9 +850,9 @@
       items: [
         { title: "My first complete robot", copy: "For my undergraduate thesis, I built the mechanism and connected STM32 control with Raspberry Pi / OpenCV vision, bringing detection, transport, placement and return into one working robot." },
         { title: "Vision in the field", copy: "I prepared data, trained and optimized YOLOv11, and deployed it to an edge device for aerial Asian-elephant detection. Testing real video streams and joining field validation brought compute limits and changing camera conditions into my model-development work." },
-        { title: "Robot arms and force", copy: "At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner, then ran impedance and admittance experiments on the real arm. I tested timing, filtering, coordinate transforms and dynamics compensation on hardware." },
+        { title: "Robot arms and force", copy: "At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FAIRINO FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner, then ran impedance and admittance experiments on the real arm. I tested timing, filtering, coordinate transforms and dynamics compensation on hardware." },
         { title: "Whole‑body data and humanoids", copy: "For Whole-body VLA / WAM, I implemented PICO, SMPL and RGB synchronization, organized HDF5 data and checked motion replay. EgoHumanoid and MimicLite took me further into five-finger models, G1 deployment and A3U adaptation." },
-        { title: "OmniEgo: egocentric multimodal capture", copy: "At NUS, I led system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing. With that many devices, the hard part moved from getting each one to record to keeping every stream on one clock, recovering from dropouts and powering a four-hour session." },
+        { title: "OmniEgo: egocentric multimodal capture", copy: "At NUS, I handled system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing. With that many devices, the hard part moved from getting each one to record to keeping every stream on one clock, recovering from dropouts and powering a four-hour session." },
         { title: "Research at EIT Ningbo", copy: "Since November 2026, I have been a research intern in Prof. Wentao Zhu's group at EIT Ningbo. Paper in preparation. Details will be added when it is public." },
       ],
     },
@@ -879,7 +879,7 @@
       copy: "I'd love to meet people working on robot control, humanoids and human demonstrations. Email me to swap ideas about a hardware problem, talk about data capture, or discuss research collaborations and internships.",
       interests: "Outside my current work, I've been reading about world models, and about Robot Use Agents and the harnesses that let them operate real robots. Happy to chat.",
     },
-    snapshot: {"role":"My role","result":"Completed work","status":"Status when I left","humanoid":{"role":"Data synchronization and replay, G1 deployment reproduction, and A3U model and interface adaptation.","result":"G1 deployment and A3U teleoperation verified on real hardware.","status":"Follow-up tests showed normal timing after clock alignment; complex motions still needed refinement when I left in September 2026."},"manipulation":{"role":"Built the spline-motion SDK independently; set up FR3 leader–follower teleoperation.","result":"SDK used on a PUMA footwear line in Putian; the follower arm tracked the leader on real hardware.","status":"Motion control and teleoperation were recorded on real hardware; FAIRINO impedance/admittance experiments ran on the real arm."}},
+    snapshot: {"role":"My role","result":"Completed work","status":"Status when I left","humanoid":{"role":"Data synchronization and replay, G1 deployment reproduction, and A3U model and interface adaptation.","result":"G1 deployment and A3U teleoperation verified on real hardware.","status":"Follow-up tests showed normal timing after clock alignment; complex motions still needed refinement when I left in September 2026."},"manipulation":{"role":"Built the spline-motion SDK independently; set up FAIRINO FR3 leader–follower teleoperation.","result":"SDK used on a PUMA footwear line in Putian; the follower arm tracked the leader on real hardware.","status":"Motion control and teleoperation were recorded on real hardware; FAIRINO impedance/admittance experiments ran on the real arm."}},
     project: { back: "All projects", next: "Next project" },
     home: {
       "hero": {
@@ -932,7 +932,7 @@
             "place": "CASBOT",
             "value": "5.95° → 1.30°",
             "label": "joint-tracking RMSE with filtering, online quintic interpolation and look-ahead compensation (controlled comparison)",
-            "fact": "At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner.",
+            "fact": "At CASBOT (Zhongke Huiling), I built a spline-motion SDK and FAIRINO FR3 teleoperation. I assisted a colleague with force-feedback experiments and built an impedance/admittance experiment runner.",
             "quote": "Pauses, jitter and contact responses on real hardware taught me to think about control timing, filtering, coordinate transforms, dynamics compensation and safety together.",
             "toc": "RMSE 5.95° → 1.30°",
             "kind": "controlled comparison",
@@ -958,7 +958,7 @@
             "place": "NUS",
             "value": "t = a·d + b",
             "label": "each device timestamp mapped to the host's monotonic clock",
-            "fact": "At NUS, I led system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing.",
+            "fact": "At NUS, I handled system integration for OmniEgo, a wearable rig with head and wrist depth cameras, Vive Trackers, a Quest, data gloves, sEMG, a 16-mic array and pressure sensing.",
             "quote": "With that many devices, the work was bringing each stream onto one clock, recovering from dropouts and powering a four-hour session.",
             "toc": "One clock · t = a·d + b",
             "kind": "shared time base",
@@ -1173,7 +1173,7 @@
           "manipulation": "Drag the radius yourself in the project"
         },
         "role": {
-          "egocentric": "I led system integration: device bring-up, time sync and recording, and helped plan V1.2's shared time base, fault-tolerant recording and power budget."
+          "egocentric": "I handled system integration: device bring-up, time sync and recording, and helped plan V1.2's shared time base, fault-tolerant recording and power budget."
         },
         "factNotes": {
           "egocentric": [
@@ -1245,7 +1245,7 @@
     ego: {
       "kicker": "02 / NUS LV Robotics Lab · 2026.08–11",
       "lead": "OmniEgo is a wearable rig that records what a person sees, hears, does and feels (first-person RGB-D, hand and body motion, muscle activity, touch and audio) so the streams can be used together for robot learning. The rig combines head RealSense and dual wrist D405 RGB-D, three Vive Trackers and a Quest 3S for pose, data gloves and sEMG, a 16-mic MEMS ring array, and palm pressure with Hall-effect touch. Each device clock maps to the host's monotonic clock through t = a·d + b, with dropout-tolerant recording and split power designed for 4-hour sessions.",
-      "leadSecond": "I led system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for sessions of four hours or more.",
+      "leadSecond": "I handled system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for 4-hour sessions.",
       "secondaryLabel": "My role",
       "focusItems": [
         "Sensor integration",
@@ -1344,7 +1344,7 @@
       kicker: "03 / Tsinghua AIR & RoboParty Lab · 2026.05–09",
       secondaryLabel: "My work",
       streamNotes: ["Human data, sync + replay", "Open-source deployment + adaptation"],
-      lead: "Getting human motion to work on different bodies draws me to humanoids. I built EgoHumanoid's data capture, sync and replay, reproduced open-source MimicLite on G1, and adapted the model, data and interfaces of A3U (A3Ultra) for training and hardware tests. I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it on G1 with a Fourier five-finger hand, then reproduced sim2sim, onboard Orin inference and ZMQ bridge deployment. On A3U I adapted URDF / MJCF, the position-control interface and HHTools retargeting, and trained a PPO motion-tracking policy for hardware.",
+      lead: "Getting human motion to work on different bodies draws me to humanoids. I built EgoHumanoid's data capture, sync and replay, reproduced open-source MimicLite on G1, and adapted the model, data and interfaces of A3U (A3Ultra) for training and hardware tests. I resampled PICO / SMPL motion and RGB onto one timeline, stored it as HDF5 and replayed it in MuJoCo on a G1 model with a Fourier five-finger hand, then reproduced sim2sim, onboard Orin inference and ZMQ bridge deployment. On A3U I adapted URDF / MJCF, the position-control interface and HHTools retargeting, and trained a PPO motion-tracking policy for hardware.",
       egoTitle: "Synchronization and robot replay",
       egoIntro: "I aligned RGB and SMPL through resampling, interpolation and dropped-frame handling, connecting HDF5 / SVO2 records with G1 replay. I replaced the old three-finger hand with a Fourier five-finger model and used synchronized replay to check coordinate frames, joint mappings and pose jumps.",
       facts: [
@@ -1425,7 +1425,7 @@
           visual: "process",
           visualLabel: "PICO / SMPL → RETARGET → NPZ → TRAINING",
           process: ["PICO / SMPL", "motion retarget", ".npz", "policy training"],
-          context: "Motion data has to account for A3U's body, not just pass through the G1 deployment code.",
+          context: "Motion data has to be retargeted to A3U's own body proportions and joints.",
           evidence: "Adapted HHTools, generated .npz motions and inspected them with any4hdmi.",
           result: "Connected capture, retargeting, inspection and training; some outputs still required manual filtering.",
         },
@@ -1758,8 +1758,8 @@
       spec: [{ value: "YOLOv11", label: "Detector" }, { value: "SimAM", label: "Attention block" }, { value: "−85%", label: "False alarms" }, { value: "Edge", label: "On-device" }, { value: "2025", label: "Field pilots" }]
     }
   });
-  zh.ego.leadSecond = "我负责系统集成：设备接入、统一时间基准与同步验证、容错记录，以及面向 4 小时以上采集的供电规划。";
-  en.ego.leadSecond = "I led system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for sessions of four hours or more.";
+  zh.ego.leadSecond = "我负责系统集成：设备接入、统一时间基准与同步验证、容错记录，以及面向 4 小时采集的供电规划。";
+  en.ego.leadSecond = "I handled system integration: bringing devices up, planning the shared time base and sync checks, fault-tolerant recording and power for 4-hour sessions.";
 
   // Detail pages (home-v16-detail.js). zh is formal; en is written separately.
   zh.detail = {
@@ -1952,7 +1952,7 @@
   zh.home.projects.facts.rp0 = ["从一箱零件到策略在真机上运行", "个关节电机，由四路 CAN 总线实时控制", "身高，整机重 34 kg，主控为 RDK X5"];
   en.home.projects.facts.rp0 = ["from a box of parts to a policy on hardware", "joint motors on four CAN buses", "tall and 34 kg, with an RDK X5 on board"];
   zh.home.projects.facts.humanoid = ["条原始示范，人体动作与 RGB 重采样到同一时间线", "训练时间线，写入 HDF5 后在 G1 上同步回放检查", "自由度 A3U，完成模型、碰撞体与位置控制接口适配"];
-  en.home.projects.facts.humanoid = ["raw episodes, with body motion and RGB resampled onto one timeline", "training timeline, stored as HDF5 and replayed on G1 to check it", "DoF on A3U, after adapting its model, collision shapes and control interface"];
+  en.home.projects.facts.humanoid = ["raw episodes, with body motion and RGB resampled onto one timeline", "training timeline, stored as HDF5 and replayed on a G1 model in MuJoCo to check it", "DoF on A3U, after adapting its model, collision shapes and control interface"];
   zh.home.projects.cta = "看完整过程"; en.home.projects.cta = "See the full story";
   zh.home.projects.pv.closeup = "手部与肌电特写"; en.home.projects.pv.closeup = "Hands and sEMG up close";
   zh.home.projects.pv.a3u = "A3U 策略仿真"; en.home.projects.pv.a3u = "A3U policy in sim";
